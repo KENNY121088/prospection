@@ -280,7 +280,7 @@ if(window.claude?.use){
   if(loc.msgs){msgs={...MSG0,...loc.msgs};drawMsgs()}
   store={note:"Enregistré sur cet appareil.",setMsgs:async m=>{loc.msgs={...m};keep()},update:async(id,p)=>{loc.etat[id]={...loc.etat[id],...p};keep()},add:async(id,d)=>{loc.ajout.push({id,...d});keep()},remove:async id=>{loc.ajout=loc.ajout.filter(r=>r.id!==id);if(!loc.suppr.includes(id))loc.suppr.push(id);keep()}};
   fetch("contacts.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{base=j;clearTimeout(timer);say("");emit()}).catch(()=>{clearTimeout(timer);say("Liste de base introuvable : seuls tes ajouts s'affichent.");emit()});
-  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})}
 }
 }
 </script>
