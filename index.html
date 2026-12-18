@@ -135,8 +135,8 @@ main{padding:8px 0 calc(60px + env(safe-area-inset-bottom))}
 .list{display:grid;gap:10px}
 .card{background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(11,31,58,.05);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,3.2fr) minmax(0,.7fr) minmax(150px,.8fr) minmax(0,1.1fr) 150px auto auto auto;gap:10px;align-items:center}
 .dt{width:100%;min-height:44px;border:0;background:var(--field);border-radius:12px;padding:0 8px;font-size:14px}
-.fav,.more{border:0;background:transparent;min-width:44px;min-height:44px;border-radius:12px;font-size:20px;color:var(--line)}
-.fav[aria-pressed=true]{color:#f59e0b}.more{display:none;color:var(--soft)}
+.fav,.more{border:0;background:transparent;min-width:44px;min-height:44px;border-radius:12px;font-size:20px}
+.fav{color:var(--soft)}.fav[aria-pressed=true]{color:#f59e0b}.best{display:inline-block;vertical-align:middle;font-size:12px;font-weight:800;background:#f59e0b;color:#3b2500;border-radius:10px;padding:1px 9px;margin-left:6px}.more{display:none;color:var(--soft)}
 .late{color:var(--hot);font-weight:800}
 .card h3{margin:0;font-size:16px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
 .meta{font-size:13.5px;color:var(--soft);margin:0}
@@ -193,12 +193,12 @@ function drawHead(){
   const dj=rows.filter(r=>r.fait===today()).length;$("day").textContent=`Aujourd'hui : ${dj} / ${GOAL}`+(dj>=GOAL?" — objectif atteint":"");$("day").classList.toggle("ok",dj>=GOAL);
   $("bar").innerHTML=STATS.slice(1).map(s=>{const c=rows.filter(r=>st(r)===s[0]).length;return c?`<i style="width:${c/(tot||1)*100}%;background:${s[2]}" title="${s[1]} : ${c}"></i>`:""}).join("");
   $("tiles").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button data-ty="${k}" aria-pressed="${fType===k}"><b>${rows.filter(r=>r.type===k).length}</b><span>${v[0]}<em>${v[1]}</em></span></button>`).join("");
-  const n=p=>p==="Tout"?rows.length:rows.filter(r=>r.plateforme===p).length;
-  $("tabs").innerHTML=["Tout",...PLATS].map(p=>`<button aria-pressed="${p===tab}" data-t="${esc(p)}"><i style="--n:${NET[p]?.[1]||"var(--tq)"}"></i>${esc(p)}<small>${n(p)}</small></button>`).join("");
+  const n=p=>p==="Tout"?rows.length:p==="Meilleurs"?rows.filter(r=>r.fav).length:rows.filter(r=>r.plateforme===p).length;
+  $("tabs").innerHTML=["Tout","Meilleurs",...PLATS].map(p=>`<button aria-pressed="${p===tab}" data-t="${esc(p)}"><i style="--n:${p==="Meilleurs"?"#f59e0b":NET[p]?.[1]||"var(--tq)"}"></i>${esc(p)}<small>${n(p)}</small></button>`).join("");
 }
 function visible(){
   const s=$("fStat").value,q=$("fQ").value.trim().toLowerCase();
-  return rows.filter(r=>(tab==="Tout"||r.plateforme===tab)&&(!fType||r.type===fType)&&(!s||st(r)===s)&&(!q||[r.nom,r.note,r.prochaine,Q(r),U(r)].join(" ").toLowerCase().includes(q)))
+  return rows.filter(r=>(tab==="Tout"||(tab==="Meilleurs"?r.fav:r.plateforme===tab))&&(!fType||r.type===fType)&&(!s||st(r)===s)&&(!q||[r.nom,r.note,r.prochaine,Q(r),U(r)].join(" ").toLowerCase().includes(q)))
     .sort((a,b)=>(!!due(b)-!!due(a))||(!!b.fav-!!a.fav)||PLATS.indexOf(a.plateforme)-PLATS.indexOf(b.plateforme)||(a.ordre??999)-(b.ordre??999)||String(a.nom).localeCompare(b.nom));
 }
 const okUrl=r=>/^https:\/\//.test(r.lien||"");
@@ -214,12 +214,12 @@ function drawList(){
   if(!v.length){$("list").innerHTML=`<div class="empty">${rows.length?"Rien ne correspond à ces filtres.":"Aucun contact pour l'instant."}</div>`;return}
   $("list").innerHTML=v.map(r=>{const s=st(r);
     return `<article class="card${open.has(r.id)?" open":""}" data-id="${esc(r.id)}">${av(r)}
-      <div class="bd"><h3>${esc(r.nom)}</h3><p class="meta">${esc(TYPES[r.type]?.[0]||"")}<span class="sz2">${r.taille?" · "+esc(r.taille):""}</span>${N(r)?" · "+esc(N(r)):""}${due(r)?' · <span class="late">à relancer</span>':""}</p>${infoH(r)}</div>
+      <div class="bd"><h3>${esc(r.nom)}${r.fav?' <span class="best">Meilleur</span>':""}</h3><p class="meta">${esc(TYPES[r.type]?.[0]||"")}<span class="sz2">${r.taille?" · "+esc(r.taille):""}</span>${N(r)?" · "+esc(N(r)):""}${due(r)?' · <span class="late">à relancer</span>':""}</p>${infoH(r)}</div>
       <div class="size">${esc(r.taille||"")}</div>
       <select class="st" data-f="statut" style="--c:${SC[s]}" aria-label="Étape">${STATS.map(x=>`<option value="${x[0]}"${x[0]===s?" selected":""}>${x[1]}</option>`).join("")}</select>
       <input class="nx" data-f="prochaine" value="${esc(r.prochaine||"")}" placeholder="Prochaine action…" aria-label="Prochaine action">
       <input class="dt" type="date" data-f="relance" value="${esc(r.relance||"")}" aria-label="Date de relance" title="Date de relance">
-      <button class="fav" data-fav aria-pressed="${!!r.fav}" aria-label="Prioritaire">★</button><button class="more" data-more aria-label="Détails">⋯</button>
+      <button class="fav" data-fav aria-pressed="${!!r.fav}" aria-label="Mettre dans les meilleurs" title="Mettre dans les meilleurs">${r.fav?"★":"☆"}</button><button class="more" data-more aria-label="Détails">⋯</button>
       ${okUrl(r)?`<a class="go" href="${esc(r.lien)}" target="_blank" rel="noopener">Ouvrir</a>`:"<span></span>"}
       <button class="del" data-del aria-label="Supprimer">×</button></article>`}).join("");
 }
