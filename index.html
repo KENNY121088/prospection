@@ -63,7 +63,7 @@ header h1 span{white-space:nowrap;color:#5eead4}
 .now{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 18px;align-items:center}
 .now small{display:block;font-size:13px;font-weight:800;color:var(--hot);letter-spacing:.02em}
 .now h2{margin:2px 0;font-size:clamp(19px,2.2vw,26px);line-height:1.15;overflow-wrap:anywhere}
-.now p{margin:0;color:var(--soft);font-size:14px}
+.now p{margin:0;color:var(--soft);font-size:14px}.now p.info{color:var(--ink);font-size:15px;margin-top:6px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;min-height:46px;padding:0 18px;font-weight:800;text-decoration:none}
 .b1{background:var(--navy);color:#fff}.b2{background:var(--tq);color:#04201d}.b3{background:var(--field);color:var(--soft)}
@@ -133,7 +133,7 @@ header h1 span{white-space:nowrap;color:#5eead4}
 <style>
 main{padding:8px 0 calc(60px + env(safe-area-inset-bottom))}
 .list{display:grid;gap:10px}
-.card{background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(11,31,58,.05);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,2fr) minmax(0,.8fr) minmax(150px,.9fr) minmax(0,1.4fr) 150px auto auto auto;gap:10px;align-items:center}
+.card{background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(11,31,58,.05);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,3.2fr) minmax(0,.7fr) minmax(150px,.8fr) minmax(0,1.1fr) 150px auto auto auto;gap:10px;align-items:center}
 .dt{width:100%;min-height:44px;border:0;background:var(--field);border-radius:12px;padding:0 8px;font-size:14px}
 .fav,.more{border:0;background:transparent;min-width:44px;min-height:44px;border-radius:12px;font-size:20px;color:var(--line)}
 .fav[aria-pressed=true]{color:#f59e0b}.more{display:none;color:var(--soft)}
@@ -141,6 +141,7 @@ main{padding:8px 0 calc(60px + env(safe-area-inset-bottom))}
 .card h3{margin:0;font-size:16px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
 .meta{font-size:13.5px;color:var(--soft);margin:0}
 .size{font-weight:600;font-size:14px}
+.info{font-size:14px;line-height:1.4;margin:4px 0 0}.info b{font-weight:800;color:var(--tqd)}.info.u b{color:var(--hot)}
 .st{appearance:none;width:100%;min-height:44px;border:0;border-radius:22px;padding:0 34px 0 14px;font-weight:800;font-size:14px;color:#fff;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
 .st option{color:#111;background:#fff}
 .nx{width:100%;min-height:44px;border:0;background:var(--field);border-radius:12px;padding:0 12px}
@@ -149,7 +150,7 @@ main{padding:8px 0 calc(60px + env(safe-area-inset-bottom))}
 .del.sure{background:#dc2626;color:#fff;font-size:14px;font-weight:800;padding:0 10px}
 .empty{padding:40px;text-align:center;color:var(--soft)}
 .foot{margin-top:18px}
-@media(max-width:1100px){.card{grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px 10px}.card .size{display:none}.card .sz2{display:inline}.card .fav{grid-row:1;grid-column:3}.more{display:block;grid-row:1;grid-column:4}.card .st{grid-column:1/4;grid-row:2}.card .go{grid-column:4;grid-row:2;justify-content:center}.card .nx,.card .dt,.card .del{display:none}.card.open .nx{display:block;grid-column:1/-1}.card.open .dt{display:block;grid-column:1/4}.card.open .del{display:block;grid-column:4}}
+@media(max-width:1100px){.card{grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px 10px}.card .size{display:none}.card .sz2{display:inline}.card .bd{display:contents}.card .av{grid-row:1;grid-column:1}.card h3{grid-row:1;grid-column:2;align-self:center}.card .meta,.card .info{grid-column:1/-1;margin:0}.card .fav{grid-row:1;grid-column:3}.more{display:block;grid-row:1;grid-column:4}.card .st{grid-column:1/4;order:1}.card .go{grid-column:4;justify-content:center;order:2}.card .nx{order:3}.card .dt{order:4}.card .del{order:5}.card .nx,.card .dt,.card .del{display:none}.card.open .nx{display:block;grid-column:1/-1}.card.open .dt{display:block;grid-column:1/4}.card.open .del{display:block;grid-column:4}}
 @media(min-width:1101px){.sz2{display:none}}
 </style>
 <main>
@@ -177,6 +178,9 @@ let msgs={...MSG0},last=null,toastT=0;
 const msgKey=r=>r.type==="relais"?"relais":r.type==="accomp"?"accomp":/TikTok|Instagram/.test(r.plateforme)?"commentaire":"groupe";
 const due=r=>r.relance&&r.relance<=iso()&&!["inutile","repondu"].includes(st(r));
 const st=r=>r.statut||"a_voir";
+let INFO={};const Q=r=>r.quoi||INFO[r.id]?.quoi||"",U=r=>r.utile||INFO[r.id]?.utile||"",N=r=>(Q(r)||U(r))?"":(r.note||"");
+const infoH=r=>(Q(r)?`<p class="info"><b>Ce qu'il fait :</b> ${esc(Q(r))}</p>`:"")+(U(r)?`<p class="info u"><b>Utile pour toi :</b> ${esc(U(r))}</p>`:"");
+fetch("infos.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{INFO=j;drawList()}).catch(()=>{});
 let rows=[],tab="Tout",fType="",store=null,pendingDel=null;
 
 $("fStat").innerHTML='<option value="">Toutes les étapes</option>'+STATS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join("");
@@ -194,7 +198,7 @@ function drawHead(){
 }
 function visible(){
   const s=$("fStat").value,q=$("fQ").value.trim().toLowerCase();
-  return rows.filter(r=>(tab==="Tout"||r.plateforme===tab)&&(!fType||r.type===fType)&&(!s||st(r)===s)&&(!q||[r.nom,r.note,r.prochaine].join(" ").toLowerCase().includes(q)))
+  return rows.filter(r=>(tab==="Tout"||r.plateforme===tab)&&(!fType||r.type===fType)&&(!s||st(r)===s)&&(!q||[r.nom,r.note,r.prochaine,Q(r),U(r)].join(" ").toLowerCase().includes(q)))
     .sort((a,b)=>(!!due(b)-!!due(a))||(!!b.fav-!!a.fav)||PLATS.indexOf(a.plateforme)-PLATS.indexOf(b.plateforme)||(a.ordre??999)-(b.ordre??999)||String(a.nom).localeCompare(b.nom));
 }
 const okUrl=r=>/^https:\/\//.test(r.lien||"");
@@ -202,7 +206,7 @@ const av=r=>`<div class="av" style="--n:${NET[r.plateforme]?.[1]||"#64748b"}">${
 function drawNow(v){
   const d=v.find(due),r=d||v.find(x=>st(x)==="a_voir");
   if(!r){$("now").innerHTML=rows.length?`<div class="now"><div class="av" style="--n:#16a34a">✓</div><div><small>À faire maintenant</small><h2>Tout est regardé ici</h2><p>Change d'onglet ou enlève les filtres pour voir la suite.</p></div></div>`:"";return}
-  $("now").innerHTML=`<div class="now" data-id="${esc(r.id)}">${av(r)}<div><small>${d?"À relancer aujourd'hui":"À faire maintenant"}</small><h2>${esc(r.nom)}</h2><p>${esc(r.plateforme)} · ${esc(TYPES[r.type]?.[0]||"")}${r.taille?" · "+esc(r.taille):""}${r.note?" — "+esc(r.note):""}</p></div>
+  $("now").innerHTML=`<div class="now" data-id="${esc(r.id)}">${av(r)}<div><small>${d?"À relancer aujourd'hui":"À faire maintenant"}</small><h2>${esc(r.nom)}</h2><p>${esc(r.plateforme)} · ${esc(TYPES[r.type]?.[0]||"")}${r.taille?" · "+esc(r.taille):""}${N(r)?" — "+esc(N(r)):""}</p>${infoH(r)}</div>
   <div class="acts">${okUrl(r)?`<a class="btn b1" href="${esc(r.lien)}" target="_blank" rel="noopener">Ouvrir la page</a>`:""}<button class="btn b3" data-copy>Copier le message</button><button class="btn b2" data-step>C'est fait, étape suivante</button><button class="btn b3" data-skip>Pas utile</button></div></div>`;
 }
 function drawList(){
@@ -210,7 +214,7 @@ function drawList(){
   if(!v.length){$("list").innerHTML=`<div class="empty">${rows.length?"Rien ne correspond à ces filtres.":"Aucun contact pour l'instant."}</div>`;return}
   $("list").innerHTML=v.map(r=>{const s=st(r);
     return `<article class="card${open.has(r.id)?" open":""}" data-id="${esc(r.id)}">${av(r)}
-      <div><h3>${esc(r.nom)}</h3><p class="meta">${esc(TYPES[r.type]?.[0]||"")}<span class="sz2">${r.taille?" · "+esc(r.taille):""}</span>${r.note?" · "+esc(r.note):""}${due(r)?' · <span class="late">à relancer</span>':""}</p></div>
+      <div class="bd"><h3>${esc(r.nom)}</h3><p class="meta">${esc(TYPES[r.type]?.[0]||"")}<span class="sz2">${r.taille?" · "+esc(r.taille):""}</span>${N(r)?" · "+esc(N(r)):""}${due(r)?' · <span class="late">à relancer</span>':""}</p>${infoH(r)}</div>
       <div class="size">${esc(r.taille||"")}</div>
       <select class="st" data-f="statut" style="--c:${SC[s]}" aria-label="Étape">${STATS.map(x=>`<option value="${x[0]}"${x[0]===s?" selected":""}>${x[1]}</option>`).join("")}</select>
       <input class="nx" data-f="prochaine" value="${esc(r.prochaine||"")}" placeholder="Prochaine action…" aria-label="Prochaine action">
@@ -258,7 +262,7 @@ $("list").addEventListener("click",async e=>{const c=e.target.closest(".card");i
 $("addForm").addEventListener("submit",async e=>{e.preventDefault();if(!store){say("Pas enregistré : la liste n'est pas chargée.");return}
   const d={nom:$("aNom").value.trim(),plateforme:$("aPlat").value,type:$("aType").value,lien:$("aLien").value.trim(),taille:$("aTaille").value.trim(),note:$("aNote").value.trim(),statut:"a_voir",prochaine:"",ajout:today()};
   if(!d.nom)return;try{await store.add("c"+Date.now().toString(36),d);e.target.reset();$("addBox").classList.remove("on")}catch(err){say("Ajout impossible, réessaie.")}});
-addEventListener("claude:export",e=>e.detail.setRows("#list",visible().map(r=>({Nom:r.nom,Réseau:r.plateforme,Type:TYPES[r.type]?.[0]||"",Lien:r.lien||"",Taille:r.taille||"",Étape:SL[st(r)],"Prochaine action":r.prochaine||"",Note:r.note||""}))));
+addEventListener("claude:export",e=>e.detail.setRows("#list",visible().map(r=>({Nom:r.nom,Réseau:r.plateforme,Type:TYPES[r.type]?.[0]||"",Lien:r.lien||"",Taille:r.taille||"",Étape:SL[st(r)],"Prochaine action":r.prochaine||"",Note:r.note||"","Ce qu'il fait":Q(r),"Utile pour toi":U(r)}))));
 
 const timer=setTimeout(()=>say("La liste met du temps à arriver… vérifie ta connexion."),10000);
 if(window.claude?.use){
