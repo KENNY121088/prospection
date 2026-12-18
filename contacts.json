@@ -496,7 +496,8 @@
 "plateforme": "TikTok",
 "statut": "a_voir",
 "taille": "24 K abonnés",
-"type": "relais"
+"type": "relais",
+"fav": true
 },
 {
 "id": "tt13",
@@ -587,7 +588,8 @@
 "plateforme": "TikTok",
 "statut": "a_voir",
 "taille": "178 K abonnés",
-"type": "cible"
+"type": "cible",
+"fav": true
 },
 {
 "id": "tt25",
@@ -607,7 +609,8 @@
 "plateforme": "TikTok",
 "statut": "a_voir",
 "taille": "89 K abonnés",
-"type": "cible"
+"type": "cible",
+"fav": true
 },
 {
 "id": "tt27",
@@ -648,7 +651,8 @@
 "plateforme": "TikTok",
 "statut": "a_voir",
 "taille": "51 K abonnés",
-"type": "cible"
+"type": "cible",
+"fav": true
 },
 {
 "id": "tt31",
@@ -699,7 +703,8 @@
 "plateforme": "TikTok",
 "statut": "a_voir",
 "taille": "9,6 K abonnés",
-"type": "cible"
+"type": "cible",
+"fav": true
 },
 {
 "id": "tt36",
