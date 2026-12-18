@@ -715,5 +715,41 @@
 "statut": "a_voir",
 "taille": "2,5 K abonnés",
 "type": "cible"
+},
+{
+"id": "sf01",
+"nom": "Forum info.fr : « Quel métier sans diplôme pour vraiment gagner sa vie ? »",
+"plateforme": "Sites & forums",
+"type": "cible",
+"lien": "https://info.fr/forum/questions-pratiques/quel-metier-sans-diplome-pour-vraiment-gagner-sa-vie/",
+"taille": "191 vues, 6 réponses",
+"quoi": "Fil de forum où une personne demande quel métier faire sans diplôme. Il date d'environ 4 mois.",
+"utile": "Où commenter : répondre en présentant le métier de gardien d'immeuble. Vérifier d'abord que le fil accepte encore des réponses.",
+"statut": "a_voir",
+"ordre": 1
+},
+{
+"id": "sf02",
+"nom": "mondedutravail.fr",
+"plateforme": "Sites & forums",
+"type": "cible",
+"lien": "https://mondedutravail.fr/tag/metiers-qui-recrutent-sans-diplome/",
+"taille": "",
+"quoi": "Site d'articles sur l'emploi, la reconversion et les métiers qui recrutent sans diplôme, avec une rubrique « Entraide & Discussions ».",
+"utile": "Participer à la rubrique d'entraide, et proposer au site un article sur le métier de gardien. Je n'ai pas encore vérifié si la rubrique est active.",
+"statut": "a_voir",
+"ordre": 2
+},
+{
+"id": "sf03",
+"nom": "Solidarités Nouvelles face au Chômage (SNC)",
+"plateforme": "Sites & forums",
+"type": "accomp",
+"lien": "",
+"taille": "",
+"quoi": "Association de bénévoles qui accompagne gratuitement des chercheurs d'emploi, depuis 1985.",
+"utile": "Leurs bénévoles suivent des personnes en recherche d'emploi : leur présenter la formation, comme aux structures d'insertion. Adresse du site à retrouver.",
+"statut": "a_voir",
+"ordre": 3
 }
 ]
