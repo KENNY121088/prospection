@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prospection FORMA-GARD</title>
+<meta name="claude:search" content="Application de prospection pour une formation en ligne : une liste de contacts à démarcher sur TikTok, Facebook, Instagram, LinkedIn et sur des sites ou forums. Un bloc en haut propose le prochain contact à traiter, avec un bouton pour ouvrir sa page et passer à l'étape suivante. Chaque contact a un type, une étape et une prochaine action. Bandeau bleu nuit, accent turquoise. Sorte de CRM ou tableau de suivi de démarchage.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prospection">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3f8,#07101f);--card:light-dark(#ffffff,#0f1c33);--ink:light-dark(#0b1f3a,#e6eef7);--soft:light-dark(#5b6b80,#9fb0c4);--line:light-dark(#dfe7f0,#1e2c44);--field:light-dark(#f3f7fb,#0a1528);--navy:#0b1f3a;--tq:#14b8a6;--tqd:light-dark(#0f766e,#5eead4);--hot:#f97316;--sh:0 1px 2px rgba(11,31,58,.06),0 8px 24px rgba(11,31,58,.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.wrap{max-width:1600px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left),3vw) max(16px,env(safe-area-inset-right),3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:radial-gradient(900px 380px at 88% -10%,#14b8a655,transparent 70%),var(--navy);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 0 64px}
+.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+header h1{margin:0;font-size:clamp(26px,3.6vw,44px);line-height:1.05;font-weight:800}
+header h1 span{white-space:nowrap;color:#5eead4}
+.done{font-size:15px;color:#c9d6e6;margin-top:6px}
+.done b{color:#fff;font-size:20px}.day{display:inline-block;margin-top:8px;background:#ffffff1c;border-radius:20px;padding:4px 12px;font-size:14px;font-weight:800;color:#fff}.day.ok{background:var(--tq);color:#04201d}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#ffffff22;margin-top:10px;width:min(100%,420px)}
+.bar i{display:block;height:100%}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1 1 420px;max-width:720px}
+.tiles button{border:0;text-align:left;background:#ffffff14;color:#fff;border-radius:16px;padding:12px 14px;min-height:74px}
+.tiles button[aria-pressed=true]{background:var(--tq);color:#04201d}
+.tiles b{display:block;font-size:clamp(24px,3vw,34px);line-height:1;font-weight:800}
+.tiles span{font-size:14px;font-weight:800;line-height:1.25;display:block;margin-top:4px}.tiles em{display:block;font-style:normal;font-weight:400;font-size:13px;opacity:.85}@media(max-width:600px){.tiles em{display:none}.tiles button{min-height:64px}}
+#status{font-size:14px;color:#ffd7b5;margin-top:8px;min-height:1.3em}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Prospection <span>FORMA-GARD</span></h1>
+        <div class="done" id="done"></div><div class="day" id="day"></div>
+        <div class="bar" id="bar"></div>
+        <div id="status">Chargement…</div>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+#focus{margin-top:-44px}
+.now{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 18px;align-items:center}
+.now small{display:block;font-size:13px;font-weight:800;color:var(--hot);letter-spacing:.02em}
+.now h2{margin:2px 0;font-size:clamp(19px,2.2vw,26px);line-height:1.15;overflow-wrap:anywhere}
+.now p{margin:0;color:var(--soft);font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;min-height:46px;padding:0 18px;font-weight:800;text-decoration:none}
+.b1{background:var(--navy);color:#fff}.b2{background:var(--tq);color:#04201d}.b3{background:var(--field);color:var(--soft)}
+:root[data-theme=dark] .b1{background:#1d3a66}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .b1{background:#1d3a66}}
+.av{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:var(--n,#64748b);flex:none}
+@media(max-width:760px){.now{grid-template-columns:auto minmax(0,1fr)}.acts{grid-column:1/-1}.acts .btn{flex:1 1 40%;padding:0 10px}}
+</style>
+<section id="focus"><div class="wrap"><div id="now"></div></div></section>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:12px 0 10px;margin-top:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs button{flex:none;border:0;background:var(--card);border-radius:22px;padding:0 14px;min-height:44px;font-weight:600;display:flex;align-items:center;gap:7px;box-shadow:0 1px 2px rgba(11,31,58,.06)}
+.tabs button i{width:9px;height:9px;border-radius:50%;background:var(--n,var(--tq))}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.tabs small{opacity:.65}
+.row2{display:flex;gap:8px;margin-top:8px}
+.row2 select,.row2 input{min-height:46px;border:0;background:var(--card);border-radius:12px;padding:0 12px;box-shadow:0 1px 2px rgba(11,31,58,.06)}
+.row2 input{flex:1 1 200px}.row2 select{flex:0 1 190px}
+.add{flex:none;border:0;background:var(--hot);color:#fff;font-weight:800;border-radius:12px;min-height:46px;padding:0 16px}.msgb{flex:none;border:0;background:var(--navy);color:#fff;font-weight:800;border-radius:12px;min-height:46px;padding:0 16px}
+@media(max-width:600px){.row2{flex-wrap:wrap}.row2 input{flex:1 1 100%}.row2 select{flex:1 1 0}}
+</style>
+<div class="tools">
+  <div class="wrap">
+    <div class="tabs" id="tabs"></div>
+    <div class="row2">
+      <input id="fQ" type="search" placeholder="Chercher un nom, une note…" aria-label="Recherche">
+      <select id="fStat" aria-label="Étape"></select>
+      <button class="msgb" id="openMsg">Messages</button>
+      <button class="add" id="openAdd">+ Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<style>
+#addBox,#msgBox{display:none;padding:6px 0 4px}
+#addBox.on,#msgBox.on{display:block}
+#msgs{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+#msgs h3{margin:0;font-size:15px}#msgs p{margin:0 0 6px;font-size:13px;color:var(--soft)}
+#msgs textarea{width:100%;min-height:150px;border:0;background:var(--field);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;color:inherit;resize:vertical}
+#msgs .btn{min-height:40px;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:14px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:12px;box-shadow:var(--sh);z-index:9;max-width:92vw;font-weight:600}
+#toast.on{display:flex}#toast button{border:0;background:#ffffff26;color:#fff;border-radius:10px;min-height:40px;padding:0 14px;font-weight:800}
+#addForm{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+#addForm label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+#addForm input,#addForm select{min-height:46px;border:0;background:var(--field);border-radius:12px;padding:0 12px}
+#addForm .btns{display:flex;gap:8px;align-items:end}
+</style>
+<div id="addBox">
+  <div class="wrap">
+    <form id="addForm">
+      <label>Nom<input id="aNom" required></label>
+      <label>Réseau<select id="aPlat"></select></label>
+      <label>Type<select id="aType"></select></label>
+      <label>Lien (https://…)<input id="aLien" type="url"></label>
+      <label>Abonnés / membres<input id="aTaille"></label>
+      <label>Note<input id="aNote"></label>
+      <div class="btns"><button class="btn b2" type="submit">Enregistrer</button><button class="btn b3" type="button" id="closeAdd">Fermer</button></div>
+    </form>
+  </div>
+</div>
+
+<div id="msgBox"><div class="wrap"><div id="msgs"></div></div></div>
+<div id="toast" role="status"><span id="toastT"></span><button id="undo">Annuler</button></div>
+
+<style>
+main{padding:8px 0 calc(60px + env(safe-area-inset-bottom))}
+.list{display:grid;gap:10px}
+.card{background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(11,31,58,.05);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,2fr) minmax(0,.8fr) minmax(150px,.9fr) minmax(0,1.4fr) 150px auto auto auto;gap:10px;align-items:center}
+.dt{width:100%;min-height:44px;border:0;background:var(--field);border-radius:12px;padding:0 8px;font-size:14px}
+.fav,.more{border:0;background:transparent;min-width:44px;min-height:44px;border-radius:12px;font-size:20px;color:var(--line)}
+.fav[aria-pressed=true]{color:#f59e0b}.more{display:none;color:var(--soft)}
+.late{color:var(--hot);font-weight:800}
+.card h3{margin:0;font-size:16px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.meta{font-size:13.5px;color:var(--soft);margin:0}
+.size{font-weight:600;font-size:14px}
+.st{appearance:none;width:100%;min-height:44px;border:0;border-radius:22px;padding:0 34px 0 14px;font-weight:800;font-size:14px;color:#fff;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+.st option{color:#111;background:#fff}
+.nx{width:100%;min-height:44px;border:0;background:var(--field);border-radius:12px;padding:0 12px}
+.go{min-height:44px;padding:0 14px;border-radius:12px;background:var(--field);color:var(--tqd);font-weight:800;text-decoration:none;display:inline-flex;align-items:center}
+.del{border:0;background:transparent;color:var(--soft);min-width:44px;min-height:44px;border-radius:12px;font-size:20px}
+.del.sure{background:#dc2626;color:#fff;font-size:14px;font-weight:800;padding:0 10px}
+.empty{padding:40px;text-align:center;color:var(--soft)}
+.foot{margin-top:18px}
+@media(max-width:1100px){.card{grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px 10px}.card .size{display:none}.card .sz2{display:inline}.card .fav{grid-row:1;grid-column:3}.more{display:block;grid-row:1;grid-column:4}.card .st{grid-column:1/4;grid-row:2}.card .go{grid-column:4;grid-row:2;justify-content:center}.card .nx,.card .dt,.card .del{display:none}.card.open .nx{display:block;grid-column:1/-1}.card.open .dt{display:block;grid-column:1/4}.card.open .del{display:block;grid-column:4}}
+@media(min-width:1101px){.sz2{display:none}}
+</style>
+<main>
+  <div class="wrap">
+    <div class="list" id="list"></div>
+    <p class="meta foot">Les rôles des comptes TikTok viennent des titres de leurs vidéos, pas d'un visionnage complet : à vérifier avant de les contacter.</p>
+  </div>
+</main>
+
+<script>
+{
+const PLATS=["TikTok","Facebook","Instagram","LinkedIn","Sites & forums"];
+const NET={TikTok:["TT","#ff2e63"],Facebook:["f","#1877f2"],Instagram:["IG","#c13584"],LinkedIn:["in","#0a66c2"],"Sites & forums":["web","#d97706"]};
+const TYPES={relais:["Relais","Ils partagent les business"],cible:["Public","Leurs abonnés cherchent du travail"],accomp:["Insertion","Conseillers qui accompagnent"]};
+const STATS=[["a_voir","À regarder","#7c8aa0"],["suivi","Rejoint / suivi","#0ea5e9"],["regles","Règles lues","#8b5cf6"],["publie","Publié / commenté","#0d9488"],["contacte","Contacté","#ea580c"],["repondu","A répondu","#16a34a"],["inutile","Pas utile","#475569"]];
+const ORDER=STATS.slice(0,6).map(s=>s[0]),SC=Object.fromEntries(STATS.map(s=>[s[0],s[2]])),SL=Object.fromEntries(STATS.map(s=>[s[0],s[1]]));
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toLocaleDateString("fr-FR");
+const iso=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const GOAL=5,open=new Set();
+const MSG={relais:["Message privé aux comptes relais","Pour ceux qui partagent les business."],commentaire:["Commentaire TikTok / Instagram","150 caractères maximum sur TikTok."],groupe:["Réponse dans un groupe","À adapter à la question de la personne."],accomp:["Message aux conseillers en insertion","Pour les accompagnants."]};
+const MSG0={relais:"Bonjour, nous avons vu que vous mettez en avant de petites entreprises pour leur donner de la force. FORMA-GARD est une formation en ligne au métier de gardien d'immeuble, pour les personnes qui cherchent un métier stable, même sans diplôme. Accepteriez-vous d'en parler à votre communauté ? Tout est sur forma-gard.com. Merci pour ce que vous faites.\nL'équipe FORMA-GARD",commentaire:"Un métier auquel on ne pense jamais : gardien d'immeuble. Accessible sans diplôme, avec une formation en ligne. Infos : forma-gard.com",groupe:"Bonjour, une piste à laquelle on pense rarement : le métier de gardien d'immeuble. Il est accessible sans diplôme. Nous proposons une formation en ligne pour s'y préparer, avec un entraînement aux entretiens. Toutes les infos sont sur forma-gard.com.\nL'équipe FORMA-GARD",accomp:"Bonjour, nous sommes FORMA-GARD, une formation en ligne au métier de gardien d'immeuble. Ce métier est peu connu des personnes en recherche d'emploi, alors qu'il est accessible sans diplôme. Si vous accompagnez des personnes à qui il pourrait correspondre, vous pouvez découvrir la formation sur forma-gard.com.\nL'équipe FORMA-GARD"};
+let msgs={...MSG0},last=null,toastT=0;
+const msgKey=r=>r.type==="relais"?"relais":r.type==="accomp"?"accomp":/TikTok|Instagram/.test(r.plateforme)?"commentaire":"groupe";
+const due=r=>r.relance&&r.relance<=iso()&&!["inutile","repondu"].includes(st(r));
+const st=r=>r.statut||"a_voir";
+let rows=[],tab="Tout",fType="",store=null,pendingDel=null;
+
+$("fStat").innerHTML='<option value="">Toutes les étapes</option>'+STATS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join("");
+$("aPlat").innerHTML=PLATS.map(p=>`<option>${p}</option>`).join("");
+$("aType").innerHTML=Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v[0]} — ${v[1]}</option>`).join("");
+
+function drawHead(){
+  const tot=rows.length,done=rows.filter(r=>st(r)!=="a_voir").length;
+  $("done").innerHTML=`<b>${done}</b> sur ${tot} déjà travaillés`;
+  const dj=rows.filter(r=>r.fait===today()).length;$("day").textContent=`Aujourd'hui : ${dj} / ${GOAL}`+(dj>=GOAL?" — objectif atteint":"");$("day").classList.toggle("ok",dj>=GOAL);
+  $("bar").innerHTML=STATS.slice(1).map(s=>{const c=rows.filter(r=>st(r)===s[0]).length;return c?`<i style="width:${c/(tot||1)*100}%;background:${s[2]}" title="${s[1]} : ${c}"></i>`:""}).join("");
+  $("tiles").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button data-ty="${k}" aria-pressed="${fType===k}"><b>${rows.filter(r=>r.type===k).length}</b><span>${v[0]}<em>${v[1]}</em></span></button>`).join("");
+  const n=p=>p==="Tout"?rows.length:rows.filter(r=>r.plateforme===p).length;
+  $("tabs").innerHTML=["Tout",...PLATS].map(p=>`<button aria-pressed="${p===tab}" data-t="${esc(p)}"><i style="--n:${NET[p]?.[1]||"var(--tq)"}"></i>${esc(p)}<small>${n(p)}</small></button>`).join("");
+}
+function visible(){
+  const s=$("fStat").value,q=$("fQ").value.trim().toLowerCase();
+  return rows.filter(r=>(tab==="Tout"||r.plateforme===tab)&&(!fType||r.type===fType)&&(!s||st(r)===s)&&(!q||[r.nom,r.note,r.prochaine].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>(!!due(b)-!!due(a))||(!!b.fav-!!a.fav)||PLATS.indexOf(a.plateforme)-PLATS.indexOf(b.plateforme)||(a.ordre??999)-(b.ordre??999)||String(a.nom).localeCompare(b.nom));
+}
+const okUrl=r=>/^https:\/\//.test(r.lien||"");
+const av=r=>`<div class="av" style="--n:${NET[r.plateforme]?.[1]||"#64748b"}">${esc(NET[r.plateforme]?.[0]||"?")}</div>`;
+function drawNow(v){
+  const d=v.find(due),r=d||v.find(x=>st(x)==="a_voir");
+  if(!r){$("now").innerHTML=rows.length?`<div class="now"><div class="av" style="--n:#16a34a">✓</div><div><small>À faire maintenant</small><h2>Tout est regardé ici</h2><p>Change d'onglet ou enlève les filtres pour voir la suite.</p></div></div>`:"";return}
+  $("now").innerHTML=`<div class="now" data-id="${esc(r.id)}">${av(r)}<div><small>${d?"À relancer aujourd'hui":"À faire maintenant"}</small><h2>${esc(r.nom)}</h2><p>${esc(r.plateforme)} · ${esc(TYPES[r.type]?.[0]||"")}${r.taille?" · "+esc(r.taille):""}${r.note?" — "+esc(r.note):""}</p></div>
+  <div class="acts">${okUrl(r)?`<a class="btn b1" href="${esc(r.lien)}" target="_blank" rel="noopener">Ouvrir la page</a>`:""}<button class="btn b3" data-copy>Copier le message</button><button class="btn b2" data-step>C'est fait, étape suivante</button><button class="btn b3" data-skip>Pas utile</button></div></div>`;
+}
+function drawList(){
+  const v=visible();drawNow(v);
+  if(!v.length){$("list").innerHTML=`<div class="empty">${rows.length?"Rien ne correspond à ces filtres.":"Aucun contact pour l'instant."}</div>`;return}
+  $("list").innerHTML=v.map(r=>{const s=st(r);
+    return `<article class="card${open.has(r.id)?" open":""}" data-id="${esc(r.id)}">${av(r)}
+      <div><h3>${esc(r.nom)}</h3><p class="meta">${esc(TYPES[r.type]?.[0]||"")}<span class="sz2">${r.taille?" · "+esc(r.taille):""}</span>${r.note?" · "+esc(r.note):""}${due(r)?' · <span class="late">à relancer</span>':""}</p></div>
+      <div class="size">${esc(r.taille||"")}</div>
+      <select class="st" data-f="statut" style="--c:${SC[s]}" aria-label="Étape">${STATS.map(x=>`<option value="${x[0]}"${x[0]===s?" selected":""}>${x[1]}</option>`).join("")}</select>
+      <input class="nx" data-f="prochaine" value="${esc(r.prochaine||"")}" placeholder="Prochaine action…" aria-label="Prochaine action">
+      <input class="dt" type="date" data-f="relance" value="${esc(r.relance||"")}" aria-label="Date de relance" title="Date de relance">
+      <button class="fav" data-fav aria-pressed="${!!r.fav}" aria-label="Prioritaire">★</button><button class="more" data-more aria-label="Détails">⋯</button>
+      ${okUrl(r)?`<a class="go" href="${esc(r.lien)}" target="_blank" rel="noopener">Ouvrir</a>`:"<span></span>"}
+      <button class="del" data-del aria-label="Supprimer">×</button></article>`}).join("");
+}
+function drawAll(){drawHead();drawList()}
+function setRows(r){const ae=document.activeElement,keep=ae&&(ae.classList?.contains("nx")||ae.classList?.contains("dt"));rows=r;drawHead();if(!keep)drawList()}
+const say=t=>{$("status").textContent=t};
+drawAll();
+
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;drawAll()});
+$("tiles").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fType=fType===b.dataset.ty?"":b.dataset.ty;drawAll()});
+["fStat","fQ"].forEach(i=>$(i).addEventListener("input",drawList));
+$("openAdd").addEventListener("click",()=>{$("addBox").classList.add("on");$("aNom").focus()});
+$("closeAdd").addEventListener("click",()=>$("addBox").classList.remove("on"));
+
+async function save(id,patch,undo){if(!store){say("Pas enregistré : la liste n'est pas chargée.");return}
+  const r=rows.find(x=>x.id===id)||{},p={...patch,maj:today()};
+  if("statut" in patch&&!undo){p.fait=patch.statut==="a_voir"?"":today();if(due(r))p.relance=""}
+  if(!undo){last={id,prev:Object.fromEntries(Object.keys(p).map(k=>[k,r[k]??""]))};if("statut" in patch)toast((r.nom||"Contact")+" : "+SL[patch.statut])}
+  try{await store.update(id,p);say(store.note)}catch(e){say("Pas enregistré, réessaie.")}}
+function toast(t){$("toastT").textContent=t;$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),7000)}
+$("undo").addEventListener("click",()=>{if(last)save(last.id,last.prev,true);last=null;$("toast").classList.remove("on")});
+async function copy(t){try{await navigator.clipboard.writeText(t);toastPlain("Message copié")}catch(e){toastPlain("Copie impossible : ouvre « Messages » et copie à la main")}}
+function toastPlain(t){last=null;$("toastT").textContent=t;$("toast").classList.add("on");$("undo").hidden=true;clearTimeout(toastT);toastT=setTimeout(()=>{$("toast").classList.remove("on");$("undo").hidden=false},3500)}
+function drawMsgs(){$("msgs").innerHTML=Object.entries(MSG).map(([k,v])=>`<div><h3>${v[0]}</h3><p>${v[1]} Brouillon à relire : tu peux le modifier ici.</p><textarea data-m="${k}" aria-label="${v[0]}"></textarea><button class="btn b2" data-cm="${k}">Copier</button></div>`).join("");document.querySelectorAll("#msgs textarea").forEach(t=>t.value=msgs[t.dataset.m]||"")}
+drawMsgs();
+$("openMsg").addEventListener("click",()=>$("msgBox").classList.toggle("on"));
+$("msgs").addEventListener("change",async e=>{const k=e.target.dataset.m;if(!k)return;msgs[k]=e.target.value;try{await store?.setMsgs(msgs);say(store?.note||"")}catch(err){say("Message pas enregistré.")}});
+$("msgs").addEventListener("click",e=>{const k=e.target.dataset.cm;if(k)copy(msgs[k]||"")});
+$("now").addEventListener("click",e=>{const box=e.target.closest(".now"),id=box?.dataset.id;if(!id)return;const r=rows.find(x=>x.id===id);if(!r)return;
+  if(e.target.closest("[data-copy]"))copy(msgs[msgKey(r)]||"");
+  else if(e.target.closest("[data-step]"))save(id,{statut:ORDER[Math.min(ORDER.indexOf(st(r))+1,ORDER.length-1)]});
+  else if(e.target.closest("[data-skip]"))save(id,{statut:"inutile"})});
+$("list").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;save(e.target.closest(".card").dataset.id,{[f]:e.target.value})});
+$("list").addEventListener("click",async e=>{const c=e.target.closest(".card");if(!c)return;const id0=c.dataset.id;
+  if(e.target.closest("[data-more]")){open.has(id0)?open.delete(id0):open.add(id0);c.classList.toggle("open");return}
+  if(e.target.closest("[data-fav]")){const r=rows.find(x=>x.id===id0);save(id0,{fav:!r?.fav});return}
+  const b=e.target.closest("[data-del]");if(!b)return;const id=id0;
+  if(pendingDel!==id){pendingDel=id;b.classList.add("sure");b.textContent="Supprimer ?";setTimeout(()=>{if(pendingDel===id){pendingDel=null;drawList()}},4000);return}
+  pendingDel=null;try{await store?.remove(id)}catch(err){say("Suppression impossible.")}});
+$("addForm").addEventListener("submit",async e=>{e.preventDefault();if(!store){say("Pas enregistré : la liste n'est pas chargée.");return}
+  const d={nom:$("aNom").value.trim(),plateforme:$("aPlat").value,type:$("aType").value,lien:$("aLien").value.trim(),taille:$("aTaille").value.trim(),note:$("aNote").value.trim(),statut:"a_voir",prochaine:"",ajout:today()};
+  if(!d.nom)return;try{await store.add("c"+Date.now().toString(36),d);e.target.reset();$("addBox").classList.remove("on")}catch(err){say("Ajout impossible, réessaie.")}});
+addEventListener("claude:export",e=>e.detail.setRows("#list",visible().map(r=>({Nom:r.nom,Réseau:r.plateforme,Type:TYPES[r.type]?.[0]||"",Lien:r.lien||"",Taille:r.taille||"",Étape:SL[st(r)],"Prochaine action":r.prochaine||"",Note:r.note||""}))));
+
+const timer=setTimeout(()=>say("La liste met du temps à arriver… vérifie ta connexion."),10000);
+if(window.claude?.use){
+  window.claude.use("db").then(db=>{
+    if(!db){clearTimeout(timer);say("Connecte-toi à Claude pour voir et modifier la liste.");return}
+    store={note:"",setMsgs:m=>db.doc("reglages/messages").set(m),update:(id,p)=>db.doc("contacts/"+id).update(p),add:(id,d)=>db.doc("contacts/"+id).set(d),remove:id=>db.doc("contacts/"+id).delete()};
+    db.doc("reglages/messages").get().then(x=>{if(x.exists){msgs={...MSG0,...x.data()};drawMsgs()}}).catch(()=>{});
+    db.collection("contacts").onSnapshot(s=>{clearTimeout(timer);say("");setRows(s.docs.map(x=>({id:x.id,...x.data()})))},()=>{clearTimeout(timer);say("Impossible de lire la liste pour l'instant.")});
+  });
+}else{
+  const KEY="prospection_fg_v1";let base=[],loc={etat:{},ajout:[],suppr:[],msgs:null};
+  try{loc={...loc,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
+  const emit=()=>setRows([...base.filter(r=>!loc.suppr.includes(r.id)).map(r=>({...r,...loc.etat[r.id]})),...loc.ajout.map(r=>({...r,...loc.etat[r.id]}))]);
+  const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(loc))}catch(e){say("Ce téléphone refuse d'enregistrer.");throw e}emit()};
+  if(loc.msgs){msgs={...MSG0,...loc.msgs};drawMsgs()}
+  store={note:"Enregistré sur cet appareil.",setMsgs:async m=>{loc.msgs={...m};keep()},update:async(id,p)=>{loc.etat[id]={...loc.etat[id],...p};keep()},add:async(id,d)=>{loc.ajout.push({id,...d});keep()},remove:async id=>{loc.ajout=loc.ajout.filter(r=>r.id!==id);if(!loc.suppr.includes(id))loc.suppr.push(id);keep()}};
+  fetch("contacts.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{base=j;clearTimeout(timer);say("");emit()}).catch(()=>{clearTimeout(timer);say("Liste de base introuvable : seuls tes ajouts s'affichent.");emit()});
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#addForm input,#addForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

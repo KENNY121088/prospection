@@ -1,0 +1,714 @@
+[
+{
+"id": "fb01",
+"lien": "https://www.facebook.com/search/groups/?q=Business%20Faites%20votre%20publicit%C3%A9",
+"nom": "Business : Faites votre publicité",
+"note": "Groupe de pub, surtout d'autres vendeurs",
+"ordre": 1,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "116 K membres",
+"type": "relais"
+},
+{
+"id": "fb02",
+"lien": "https://www.facebook.com/search/groups/?q=Pub%20Gratuite%20Publicit%C3%A9%20Echange%20Partage",
+"nom": "Pub Gratuite – Publicité – Echange – Partage",
+"ordre": 2,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "60 K membres (privé)",
+"type": "relais"
+},
+{
+"id": "fb03",
+"lien": "https://www.facebook.com/search/groups/?q=Marketing%20digital%20%26%20Business",
+"nom": "Marketing digital & Business",
+"ordre": 3,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "43 K membres",
+"type": "relais"
+},
+{
+"id": "fb04",
+"lien": "https://www.facebook.com/search/groups/?q=Publicit%C3%A9%20gratuite%20pour%20votre%20activit%C3%A9",
+"nom": "Publicité gratuite pour votre activité",
+"ordre": 4,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "12 K membres",
+"type": "relais"
+},
+{
+"id": "fb05",
+"lien": "https://www.facebook.com/search/groups/?q=AUTO-ENTREPRENEUR%20FRANCE%20Entraide%20Visibilit%C3%A9",
+"nom": "AUTO-ENTREPRENEUR FRANCE : Entraide et Visibilité",
+"ordre": 5,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "63 K membres",
+"type": "relais"
+},
+{
+"id": "fb06",
+"lien": "https://www.facebook.com/search/groups/?q=Le%20Vrai%20R%C3%A9seau%20des%20Entrepreneurs",
+"nom": "Le Vrai Réseau des Entrepreneurs",
+"ordre": 6,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "65 K membres",
+"type": "relais"
+},
+{
+"id": "fb07",
+"lien": "https://www.facebook.com/search/groups/?q=Entraide%20Femmes%20entrepreneur",
+"nom": "Entraide Femmes entrepreneur",
+"ordre": 7,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "34 K membres",
+"type": "relais"
+},
+{
+"id": "fb08",
+"lien": "https://www.facebook.com/search/groups/?q=Mamans%20Solos%20Entrepreneures",
+"nom": "Mamans Solos Entrepreneures",
+"ordre": 8,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "1 K membres",
+"type": "relais"
+},
+{
+"id": "fb20",
+"lien": "https://www.facebook.com/groups/offres.d.emploi.yvelines/",
+"nom": "Offres d'emploi (78) Yvelines",
+"note": "Fait pour offres/demandes d'emploi : pas de pub, répondre aux questions",
+"ordre": 20,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "39 K membres",
+"type": "cible"
+},
+{
+"id": "fb21",
+"lien": "https://www.facebook.com/groups/1110773543929238/",
+"nom": "Emploi Direct Île-de-France",
+"note": "Très actif (30+ publications par jour)",
+"ordre": 21,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "79 K membres",
+"type": "cible"
+},
+{
+"id": "fb22",
+"lien": "https://www.facebook.com/search/groups/?q=Emploi%20Job%20%C3%A0%20Paris",
+"nom": "Emploi // Job à Paris",
+"ordre": 22,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "239 K membres",
+"type": "cible"
+},
+{
+"id": "fb23",
+"lien": "https://www.facebook.com/search/groups/?q=OFFRE%20D%27EMPLOI%20%26%20RECHERCHE%20D%27EMPLOI",
+"nom": "OFFRE D'EMPLOI & RECHERCHE D'EMPLOI",
+"ordre": 23,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "736 K membres",
+"type": "cible"
+},
+{
+"id": "fb24",
+"lien": "https://www.facebook.com/search/groups/?q=Recherche%20d%27emploi%20CDD%20CDI%20STAGE%20ALTERNANCE%20PARIS",
+"nom": "Recherche d'emploi / CDD / CDI / STAGE – PARIS",
+"ordre": 24,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "56 K membres",
+"type": "cible"
+},
+{
+"id": "fb25",
+"lien": "https://www.facebook.com/search/groups/?q=Offres%20d%27emploi%20(92)%20Hauts%20de%20Seine",
+"nom": "Offres d'emploi (92) Hauts-de-Seine",
+"ordre": 25,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "10 K membres",
+"type": "cible"
+},
+{
+"id": "fb26",
+"lien": "https://www.facebook.com/search/groups/?q=Emploi%2093%20Seine-Saint-Denis",
+"nom": "Emploi 93 Seine-Saint-Denis",
+"ordre": 26,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "6,4 K membres",
+"type": "cible"
+},
+{
+"id": "fb27",
+"lien": "https://www.facebook.com/search/groups/?q=Recherche%20d%27emploi%20Partout%20En%20France",
+"nom": "Recherche d'emploi Partout En France",
+"ordre": 27,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "14 K membres",
+"type": "cible"
+},
+{
+"id": "fb28",
+"lien": "https://www.facebook.com/search/groups/?q=Reconversion%20Professionnelle",
+"nom": "Reconversion Professionnelle",
+"note": "80+ publications par jour",
+"ordre": 28,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "85 K membres",
+"type": "cible"
+},
+{
+"id": "fb29",
+"lien": "https://www.facebook.com/search/groups/?q=La%20reconversion%20professionnelle%20apr%C3%A8s%2040%20ans",
+"nom": "La reconversion professionnelle après 40 ans",
+"ordre": 29,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "6,8 K membres",
+"type": "cible"
+},
+{
+"id": "fb30",
+"lien": "https://www.facebook.com/search/groups/?q=Changer%20de%20m%C3%A9tier%20entraide%20reconversion%20professionnelle",
+"nom": "Changer de métier : entraide & reconversion",
+"ordre": 30,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "2,7 K membres",
+"type": "cible"
+},
+{
+"id": "fb31",
+"lien": "https://www.facebook.com/search/groups/?q=Mon%20compte%20formation%20Entraide%20cpf",
+"nom": "Mon compte formation : Entraide, CPF, Pôle emploi",
+"ordre": 31,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "10 K membres",
+"type": "cible"
+},
+{
+"id": "fb32",
+"lien": "https://www.facebook.com/search/groups/?q=Quel%20m%C3%A9tier%20faire%20quand%20on%20est%20une%20maman%20solo",
+"nom": "Quel métier faire quand on est une maman solo ?",
+"note": "Le plus proche de ta cible",
+"ordre": 32,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "1,2 K membres",
+"type": "cible"
+},
+{
+"id": "fb33",
+"lien": "https://www.facebook.com/search/groups/?q=MAMANS%20SOLOS%20revenus%20compl%C3%A9mentaires",
+"nom": "MAMANS SOLOS : revenus complémentaires",
+"ordre": 33,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "2,9 K membres",
+"type": "cible"
+},
+{
+"id": "fb34",
+"lien": "https://www.facebook.com/search/groups/?q=MAMAN%20TRAVAIL",
+"nom": "MAMAN TRAVAIL",
+"ordre": 34,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "15 K membres",
+"type": "cible"
+},
+{
+"id": "fb35",
+"lien": "https://www.facebook.com/search/groups/?q=Maman%20Travaille",
+"nom": "Maman Travaille !",
+"ordre": 35,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "6,6 K membres",
+"type": "cible"
+},
+{
+"id": "fb36",
+"lien": "https://www.facebook.com/search/groups/?q=Entraide%20entre%20Mamans",
+"nom": "Entraide entre Mamans",
+"ordre": 36,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "60 K membres",
+"type": "cible"
+},
+{
+"id": "fb37",
+"lien": "https://www.facebook.com/search/groups/?q=Trucs%20et%20astuces%20pour%20mamans%20solos",
+"nom": "Trucs et astuces pour mamans solos",
+"ordre": 37,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "5,7 K membres",
+"type": "cible"
+},
+{
+"id": "fb50",
+"lien": "https://www.facebook.com/search/groups/?q=INSERTION%20PROFESSIONNELLE%20CONSEILS",
+"nom": "INSERTION PROFESSIONNELLE CONSEILS",
+"ordre": 50,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "7,8 K membres",
+"type": "accomp"
+},
+{
+"id": "fb51",
+"lien": "https://www.facebook.com/search/groups/?q=Groupe%20de%20Carine%20D%20conseill%C3%A8re%20en%20insertion%20professionnelle",
+"nom": "Groupe de Carine D, conseillère en insertion",
+"ordre": 51,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "3,3 K membres",
+"type": "accomp"
+},
+{
+"id": "fb52",
+"lien": "https://www.facebook.com/search/groups/?q=Conseillers%20en%20Insertion%20Professionnelle%202026",
+"nom": "Conseillers(ères) en Insertion Professionnelle 2026",
+"ordre": 52,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "1,1 K membres",
+"type": "accomp"
+},
+{
+"id": "fb53",
+"lien": "https://www.facebook.com/search/groups/?q=CONSEILLER%20pro%20insertion%20CIP%20FORMATEUR",
+"nom": "CONSEILLER pro insertion, CIP ou FORMATEUR",
+"ordre": 53,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "4,9 K membres (privé)",
+"type": "accomp"
+},
+{
+"id": "fb54",
+"lien": "https://www.facebook.com/search/groups/?q=Centre%20de%20Formation%20et%20d%27Insertion%20Professionnelle",
+"nom": "Centre de Formation et d'Insertion Professionnelle",
+"ordre": 54,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "4,6 K membres",
+"type": "accomp"
+},
+{
+"id": "fb55",
+"lien": "https://www.facebook.com/search/groups/?q=Formation%20et%20Insertion%20Professionnelle",
+"nom": "Formation et Insertion Professionnelle",
+"ordre": 55,
+"plateforme": "Facebook",
+"statut": "a_voir",
+"taille": "3 K membres",
+"type": "accomp"
+},
+{
+"id": "ig01",
+"lien": "https://www.instagram.com/pub_gratuite17/",
+"nom": "@pub_gratuite17",
+"note": "Non vérifié : actif ou pas ?",
+"ordre": 1,
+"plateforme": "Instagram",
+"statut": "a_voir",
+"type": "relais"
+},
+{
+"id": "ig02",
+"lien": "https://www.instagram.com/pub_gratuite._/",
+"nom": "@pub_gratuite._",
+"note": "Non vérifié : actif ou pas ?",
+"ordre": 2,
+"plateforme": "Instagram",
+"statut": "a_voir",
+"type": "relais"
+},
+{
+"id": "ig03",
+"lien": "https://www.instagram.com/pubinstapics/",
+"nom": "@pubinstapics",
+"note": "Non vérifié : actif ou pas ?",
+"ordre": 3,
+"plateforme": "Instagram",
+"statut": "a_voir",
+"type": "relais"
+},
+{
+"id": "ig04",
+"lien": "https://www.instagram.com/rezot.app/",
+"nom": "@rezot.app",
+"note": "Appli d'offres d'emploi — non vérifié",
+"ordre": 4,
+"plateforme": "Instagram",
+"statut": "a_voir",
+"type": "cible"
+},
+{
+"id": "ig05",
+"lien": "https://www.instagram.com/offres_emploi_rh/",
+"nom": "@offres_emploi_rh",
+"note": "Non vérifié",
+"ordre": 5,
+"plateforme": "Instagram",
+"statut": "a_voir",
+"type": "cible"
+},
+{
+"id": "tt01",
+"lien": "https://www.tiktok.com/@vito.video",
+"nom": "@vito.video",
+"note": "Filme souvent les commerces sur place",
+"ordre": 1,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "2,3 M abonnés",
+"type": "relais"
+},
+{
+"id": "tt02",
+"lien": "https://www.tiktok.com/@neo.media",
+"nom": "@neo.media",
+"note": "Fait souvent apparaître les gens",
+"ordre": 2,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "740 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt03",
+"lien": "https://www.tiktok.com/@orlanevns",
+"nom": "@orlanevns",
+"ordre": 3,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "643 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt04",
+"lien": "https://www.tiktok.com/@awara.off",
+"nom": "@awara.off",
+"ordre": 4,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "436 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt05",
+"lien": "https://www.tiktok.com/@liiktv",
+"nom": "@liiktv",
+"note": "Fait souvent apparaître les gens",
+"ordre": 5,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "394 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt06",
+"lien": "https://www.tiktok.com/@linejack25",
+"nom": "@linejack25",
+"note": "Fait souvent apparaître les gens",
+"ordre": 6,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "256 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt07",
+"lien": "https://www.tiktok.com/@paulinecharbit",
+"nom": "@paulinecharbit",
+"ordre": 7,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "217 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt08",
+"lien": "https://www.tiktok.com/@conseiller.toxiqu",
+"nom": "@conseiller.toxiqu",
+"ordre": 8,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "172 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt09",
+"lien": "https://www.tiktok.com/@rudy.actu",
+"nom": "@rudy.actu",
+"ordre": 9,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "95 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt10",
+"lien": "https://www.tiktok.com/@creatorera_ines",
+"nom": "@creatorera_ines",
+"ordre": 10,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "49 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt11",
+"lien": "https://www.tiktok.com/@mathieudjc",
+"nom": "@mathieudjc",
+"ordre": 11,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "34 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt12",
+"lien": "https://www.tiktok.com/@hugodesreseaux",
+"nom": "@hugodesreseaux",
+"ordre": 12,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "24 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt13",
+"lien": "https://www.tiktok.com/@kapta_officiel",
+"nom": "@kapta_officiel",
+"ordre": 13,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "14 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt14",
+"lien": "https://www.tiktok.com/@merveille_munds",
+"nom": "@merveille_munds",
+"ordre": 14,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "13,5 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt15",
+"lien": "https://www.tiktok.com/@mouminastyle",
+"nom": "@mouminastyle",
+"ordre": 15,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "12 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt16",
+"lien": "https://www.tiktok.com/@styve_mr",
+"nom": "@styve_mr",
+"ordre": 16,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "4,9 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt17",
+"lien": "https://www.tiktok.com/@lartisanelle",
+"nom": "@lartisanelle",
+"ordre": 17,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "1,8 K abonnés",
+"type": "relais"
+},
+{
+"id": "tt21",
+"lien": "https://www.tiktok.com/@thibaut_jobhack",
+"nom": "@thibaut_jobhack",
+"note": "Abonnés en recherche d'emploi : commenter ses vidéos",
+"ordre": 21,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "654 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt22",
+"lien": "https://www.tiktok.com/@lafabrik.orientation",
+"nom": "@lafabrik.orientation",
+"ordre": 22,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "208 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt23",
+"lien": "https://www.tiktok.com/@patricklerecruteur",
+"nom": "@patricklerecruteur",
+"ordre": 23,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "196 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt24",
+"lien": "https://www.tiktok.com/@parcoursmetiers",
+"nom": "@parcoursmetiers",
+"ordre": 24,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "178 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt25",
+"lien": "https://www.tiktok.com/@whassup.ruth",
+"nom": "@whassup.ruth",
+"ordre": 25,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "106 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt26",
+"lien": "https://www.tiktok.com/@interim2.p",
+"nom": "@interim2.p",
+"ordre": 26,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "89 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt27",
+"lien": "https://www.tiktok.com/@marjorieiyk",
+"nom": "@marjorieiyk",
+"ordre": 27,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "74 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt28",
+"lien": "https://www.tiktok.com/@baabiizz",
+"nom": "@baabiizz",
+"note": "Gardienne d'immeuble qui raconte son métier",
+"ordre": 28,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "59 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt29",
+"lien": "https://www.tiktok.com/@hannounou8",
+"nom": "@hannounou8",
+"ordre": 29,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "54 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt30",
+"lien": "https://www.tiktok.com/@zawka_",
+"nom": "@zawka_",
+"ordre": 30,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "51 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt31",
+"lien": "https://www.tiktok.com/@nanainterim",
+"nom": "@nanainterim",
+"ordre": 31,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "51 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt32",
+"lien": "https://www.tiktok.com/@grainedeble",
+"nom": "@grainedeble",
+"ordre": 32,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "46 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt33",
+"lien": "https://www.tiktok.com/@bestinterim",
+"nom": "@bestinterim",
+"ordre": 33,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "24 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt34",
+"lien": "https://www.tiktok.com/@mon.acheteur",
+"nom": "@mon.acheteur",
+"ordre": 34,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "22 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt35",
+"lien": "https://www.tiktok.com/@leveil.delle2.0",
+"nom": "@leveil.delle2.0",
+"note": "A fait une vidéo pour postuler comme gardienne",
+"ordre": 35,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "9,6 K abonnés",
+"type": "cible"
+},
+{
+"id": "tt36",
+"lien": "https://www.tiktok.com/@lesconseilsdubavard",
+"nom": "@lesconseilsdubavard",
+"ordre": 36,
+"plateforme": "TikTok",
+"statut": "a_voir",
+"taille": "2,5 K abonnés",
+"type": "cible"
+}
+]
