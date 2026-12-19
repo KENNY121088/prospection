@@ -1,0 +1,39 @@
+name: Recherche du matin
+on:
+  schedule:
+    - cron: '40 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: recherche
+jobs:
+  chercher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Chercher de nouveaux contacts
+        run: node recherche.js
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Enregistrer
+        id: save
+        run: |
+          if git diff --quiet contacts.json; then echo "rien=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "Recherche automatique"
+          git config user.email "actions@users.noreply.github.com"
+          git add contacts.json
+          git commit -m "Nouveaux contacts (recherche automatique)"
+          git push
+      - name: Prevenir le telephone
+        if: steps.save.outputs.rien != '1'
+        run: |
+          npm install web-push@3.6.7 --no-save
+          node notify.js
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
