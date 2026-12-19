@@ -136,7 +136,7 @@ header h1 span{white-space:nowrap;color:#5eead4}
 <style>
 main{padding:8px 0 calc(60px + env(safe-area-inset-bottom))}
 .list{display:grid;gap:10px}
-.card{background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(11,31,58,.05);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,3.2fr) minmax(0,.7fr) minmax(150px,.8fr) minmax(0,1.1fr) 150px auto auto auto;gap:10px;align-items:center}
+.card{background:var(--card);border-radius:18px;box-shadow:0 1px 2px rgba(11,31,58,.05);padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,3.2fr) minmax(0,.7fr) minmax(150px,.8fr) minmax(0,1.1fr) 150px auto auto auto auto;gap:10px;align-items:center}
 .dt{width:100%;min-height:44px;border:0;background:var(--field);border-radius:12px;padding:0 8px;font-size:14px}
 .fav,.more{border:0;background:transparent;min-width:44px;min-height:44px;border-radius:12px;font-size:20px}
 .fav{color:var(--soft)}.fav[aria-pressed=true]{color:#f59e0b}.best{display:inline-block;vertical-align:middle;font-size:12px;font-weight:800;background:#f59e0b;color:#3b2500;border-radius:10px;padding:1px 9px;margin-left:6px}.more{display:none;color:var(--soft)}
@@ -148,12 +148,12 @@ main{padding:8px 0 calc(60px + env(safe-area-inset-bottom))}
 .st{appearance:none;width:100%;min-height:44px;border:0;border-radius:22px;padding:0 34px 0 14px;font-weight:800;font-size:14px;color:#fff;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
 .st option{color:#111;background:#fff}
 .nx{width:100%;min-height:44px;border:0;background:var(--field);border-radius:12px;padding:0 12px}
-.go{min-height:44px;padding:0 14px;border-radius:12px;background:var(--field);color:var(--tqd);font-weight:800;text-decoration:none;display:inline-flex;align-items:center}
+.cm{border:0;font:inherit;cursor:pointer}.go,.cm{min-height:44px;padding:0 14px;border-radius:12px;background:var(--field);color:var(--tqd);font-weight:800;text-decoration:none;display:inline-flex;align-items:center}
 .del{border:0;background:transparent;color:var(--soft);min-width:44px;min-height:44px;border-radius:12px;font-size:20px}
 .del.sure{background:#dc2626;color:#fff;font-size:14px;font-weight:800;padding:0 10px}
 .empty{padding:40px;text-align:center;color:var(--soft)}
 .foot{margin-top:18px}
-@media(max-width:1280px){.card{grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px 10px}.card .size{display:none}.card .sz2{display:inline}.card .bd{display:contents}.card .av{grid-row:1;grid-column:1}.card h3{grid-row:1;grid-column:2;align-self:center}.card .meta,.card .info{grid-column:1/-1;margin:0}.card .fav{grid-row:1;grid-column:3}.more{display:block;grid-row:1;grid-column:4}.card .st{grid-column:1/4;order:1}.card .go{grid-column:4;justify-content:center;order:2}.card .nx{order:3}.card .dt{order:4}.card .del{order:5}.card .nx,.card .dt,.card .del{display:none}.card.open .nx{display:block;grid-column:1/-1}.card.open .dt{display:block;grid-column:1/4}.card.open .del{display:block;grid-column:4}}
+@media(max-width:1280px){.card{grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px 10px}.card .size{display:none}.card .sz2{display:inline}.card .bd{display:contents}.card .av{grid-row:1;grid-column:1}.card h3{grid-row:1;grid-column:2;align-self:center}.card .meta,.card .info{grid-column:1/-1;margin:0}.card .fav{grid-row:1;grid-column:3}.more{display:block;grid-row:1;grid-column:4}.card .st{grid-column:1/4;order:1}.card .go{grid-column:4;justify-content:center;order:1}.card .cm{grid-column:1/-1;justify-content:center;order:2}.card .nx{order:3}.card .dt{order:4}.card .del{order:5}.card .nx,.card .dt,.card .del{display:none}.card.open .nx{display:block;grid-column:1/-1}.card.open .dt{display:block;grid-column:1/4}.card.open .del{display:block;grid-column:4}}
 @media(min-width:1281px){.sz2{display:none}}
 </style>
 <main>
@@ -227,7 +227,7 @@ function drawList(){
       <input class="nx" data-f="prochaine" value="${esc(r.prochaine||"")}" placeholder="Prochaine action…" aria-label="Prochaine action">
       <input class="dt" type="date" data-f="relance" value="${esc(r.relance||"")}" aria-label="Date de relance" title="Date de relance">
       <button class="fav" data-fav aria-pressed="${!!r.fav}" aria-label="Mettre dans les meilleurs" title="Mettre dans les meilleurs">${r.fav?"★":"☆"}</button><button class="more" data-more aria-label="Détails">⋯</button>
-      ${okUrl(r)?`<a class="go" href="${esc(r.lien)}" target="_blank" rel="noopener">Ouvrir</a>`:"<span></span>"}
+      <button class="go cm" data-cm>Copier le message</button>${okUrl(r)?`<a class="go" href="${esc(r.lien)}" target="_blank" rel="noopener">Ouvrir</a>`:"<span></span>"}
       <button class="del" data-del aria-label="Supprimer">×</button></article>`}).join("");
 }
 function drawAll(){drawHead();drawList()}
@@ -261,6 +261,7 @@ $("now").addEventListener("click",e=>{const box=e.target.closest(".now"),id=box?
   else if(e.target.closest("[data-skip]"))save(id,{statut:"inutile"})});
 $("list").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;save(e.target.closest(".card").dataset.id,{[f]:e.target.value})});
 $("list").addEventListener("click",async e=>{const c=e.target.closest(".card");if(!c)return;const id0=c.dataset.id;
+  if(e.target.closest("[data-cm]")){const r=rows.find(x=>x.id===id0);if(r)copy(msgFor(r),msgLabel(r));return}
   if(e.target.closest("[data-more]")){open.has(id0)?open.delete(id0):open.add(id0);c.classList.toggle("open");return}
   if(e.target.closest("[data-fav]")){const r=rows.find(x=>x.id===id0);save(id0,{fav:!r?.fav});return}
   const b=e.target.closest("[data-del]");if(!b)return;const id=id0;
