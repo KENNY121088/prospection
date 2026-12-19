@@ -751,5 +751,33 @@
 "utile": "Leurs bénévoles suivent des personnes en recherche d'emploi : leur présenter la formation, comme aux structures d'insertion. Adresse du site à retrouver.",
 "statut": "a_voir",
 "ordre": 3
+},
+{
+"id": "auto-20261219-1",
+"ajout": "19/12/2026",
+"auto": true,
+"lien": "https://www.je-change-de-metier.com/metiers-pour-meres-au-foyer",
+"nom": "Je Change de Métier",
+"note": "Site de reconversion lu par des femmes sans diplôme qui cherchent un métier compatible avec la vie de famille. Le métier de gardien n'y figure pas : propose un article ou référence FORMA-GARD via leur « Espace professionnel » (Référencer ses services).",
+"ordre": 500,
+"plateforme": "Sites & forums",
+"prochaine": "",
+"statut": "a_voir",
+"taille": "Newsletter de plus de 32 000 abonnés (affiché sur le site)",
+"type": "cible"
+},
+{
+"id": "auto-20261219-2",
+"ajout": "19/12/2026",
+"auto": true,
+"lien": "https://www.facebook.com/le.reseau.momartre",
+"nom": "Réseau Môm'artre (Facebook)",
+"note": "Association d'Île-de-France qui garde les enfants de parents en recherche d'emploi ou en formation et les met en lien avec des professionnels de l'insertion. Utile pour toucher des mamans seules : voir si leurs équipes peuvent relayer FORMA-GARD.",
+"ordre": 500,
+"plateforme": "Facebook",
+"prochaine": "",
+"statut": "a_voir",
+"taille": "",
+"type": "accomp"
 }
 ]

@@ -85,7 +85,7 @@ header h1 span{white-space:nowrap;color:#5eead4}
 .row2 select,.row2 input{min-height:46px;border:0;background:var(--card);border-radius:12px;padding:0 12px;box-shadow:0 1px 2px rgba(11,31,58,.06)}
 .row2 input{flex:1 1 200px}.row2 select{flex:0 1 190px}
 .add{flex:none;border:0;background:var(--hot);color:#fff;font-weight:800;border-radius:12px;min-height:46px;padding:0 16px}.msgb{flex:none;border:0;background:var(--navy);color:#fff;font-weight:800;border-radius:12px;min-height:46px;padding:0 16px}
-@media(max-width:600px){.row2{flex-wrap:wrap}.row2 input{flex:1 1 100%}.row2 select{flex:1 1 0}}
+@media(max-width:900px){.row2{flex-wrap:wrap}.row2 input{flex:1 1 100%}.row2 select{flex:1 1 0}}.msgb:disabled{opacity:.6}
 </style>
 <div class="tools">
   <div class="wrap">
@@ -93,6 +93,8 @@ header h1 span{white-space:nowrap;color:#5eead4}
     <div class="row2">
       <input id="fQ" type="search" placeholder="Chercher un nom, une note…" aria-label="Recherche">
       <select id="fStat" aria-label="Étape"></select>
+      <button class="msgb" id="refresh" hidden style="background:var(--tq);color:#04201d">Chercher des nouveaux</button>
+      <button class="msgb" id="notif" hidden>Activer les notifications</button>
       <button class="msgb" id="openMsg">Messages</button>
       <button class="add" id="openAdd">+ Ajouter</button>
     </div>
@@ -127,6 +129,7 @@ header h1 span{white-space:nowrap;color:#5eead4}
   </div>
 </div>
 
+<div id="codeBox" style="display:none;padding:6px 0 4px"><div class="wrap"><div style="background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:16px"><h3 style="margin:0 0 4px;font-size:16px">Dernière étape</h3><p class="meta" style="margin:0 0 8px">Appuie sur « Copier le code », puis colle-le dans ta conversation avec Claude. C'est à faire une seule fois.</p><textarea id="codeTxt" readonly aria-label="Code des notifications" style="width:100%;min-height:90px;border:0;background:var(--field);border-radius:12px;padding:10px;font-size:13px;color:inherit"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="btn b2" id="codeCopy">Copier le code</button><button class="btn b3" id="codeClose">Fermer</button></div></div></div></div>
 <div id="msgBox"><div class="wrap"><div id="msgs"></div></div></div>
 <div id="toast" role="status"><span id="toastT"></span><button id="undo">Annuler</button></div>
 
@@ -176,6 +179,7 @@ const MSG={relais:["Message privé aux comptes relais","Pour ceux qui partagent 
 const MSG0={relais:"Bonjour, nous avons vu que vous mettez en avant de petites entreprises pour leur donner de la force. FORMA-GARD est une formation en ligne au métier de gardien d'immeuble, pour les personnes qui cherchent un métier stable, même sans diplôme. Accepteriez-vous d'en parler à votre communauté ? Tout est sur forma-gard.com. Merci pour ce que vous faites.\nL'équipe FORMA-GARD",commentaire:"Un métier auquel on ne pense jamais : gardien d'immeuble. Accessible sans diplôme, avec une formation en ligne. Infos : forma-gard.com",groupe:"Bonjour, une piste à laquelle on pense rarement : le métier de gardien d'immeuble. Il est accessible sans diplôme. Nous proposons une formation en ligne pour s'y préparer, avec un entraînement aux entretiens. Toutes les infos sont sur forma-gard.com.\nL'équipe FORMA-GARD",accomp:"Bonjour, nous sommes FORMA-GARD, une formation en ligne au métier de gardien d'immeuble. Ce métier est peu connu des personnes en recherche d'emploi, alors qu'il est accessible sans diplôme. Si vous accompagnez des personnes à qui il pourrait correspondre, vous pouvez découvrir la formation sur forma-gard.com.\nL'équipe FORMA-GARD"};
 let msgs={...MSG0},last=null,toastT=0;
 const msgKey=r=>r.type==="relais"?"relais":r.type==="accomp"?"accomp":/TikTok|Instagram/.test(r.plateforme)?"commentaire":"groupe";
+const isNew=r=>!!r.auto&&r.ajout===today();
 const due=r=>r.relance&&r.relance<=iso()&&!["inutile","repondu"].includes(st(r));
 const st=r=>r.statut||"a_voir";
 let INFO={};const Q=r=>r.quoi||INFO[r.id]?.quoi||"",U=r=>r.utile||INFO[r.id]?.utile||"",N=r=>(Q(r)||U(r))?"":(r.note||"");
@@ -199,7 +203,7 @@ function drawHead(){
 function visible(){
   const s=$("fStat").value,q=$("fQ").value.trim().toLowerCase();
   return rows.filter(r=>(tab==="Tout"||(tab==="Meilleurs"?r.fav:r.plateforme===tab))&&(!fType||r.type===fType)&&(!s||st(r)===s)&&(!q||[r.nom,r.note,r.prochaine,Q(r),U(r)].join(" ").toLowerCase().includes(q)))
-    .sort((a,b)=>(!!due(b)-!!due(a))||(!!b.fav-!!a.fav)||PLATS.indexOf(a.plateforme)-PLATS.indexOf(b.plateforme)||(a.ordre??999)-(b.ordre??999)||String(a.nom).localeCompare(b.nom));
+    .sort((a,b)=>(!!due(b)-!!due(a))||(isNew(b)-isNew(a))||(!!b.fav-!!a.fav)||PLATS.indexOf(a.plateforme)-PLATS.indexOf(b.plateforme)||(a.ordre??999)-(b.ordre??999)||String(a.nom).localeCompare(b.nom));
 }
 const okUrl=r=>/^https:\/\//.test(r.lien||"");
 const av=r=>`<div class="av" style="--n:${NET[r.plateforme]?.[1]||"#64748b"}">${esc(NET[r.plateforme]?.[0]||"?")}</div>`;
@@ -214,7 +218,7 @@ function drawList(){
   if(!v.length){$("list").innerHTML=`<div class="empty">${rows.length?"Rien ne correspond à ces filtres.":"Aucun contact pour l'instant."}</div>`;return}
   $("list").innerHTML=v.map(r=>{const s=st(r);
     return `<article class="card${open.has(r.id)?" open":""}" data-id="${esc(r.id)}">${av(r)}
-      <div class="bd"><h3>${esc(r.nom)}${r.fav?' <span class="best">Meilleur</span>':""}</h3><p class="meta">${esc(TYPES[r.type]?.[0]||"")}<span class="sz2">${r.taille?" · "+esc(r.taille):""}</span>${N(r)?" · "+esc(N(r)):""}${due(r)?' · <span class="late">à relancer</span>':""}</p>${infoH(r)}</div>
+      <div class="bd"><h3>${esc(r.nom)}${r.fav?' <span class="best">Meilleur</span>':""}${isNew(r)?' <span class="best" style="background:var(--tq);color:#04201d">Nouveau</span>':""}</h3><p class="meta">${esc(TYPES[r.type]?.[0]||"")}<span class="sz2">${r.taille?" · "+esc(r.taille):""}</span>${N(r)?" · "+esc(N(r)):""}${due(r)?' · <span class="late">à relancer</span>':""}</p>${infoH(r)}</div>
       <div class="size">${esc(r.taille||"")}</div>
       <select class="st" data-f="statut" style="--c:${SC[s]}" aria-label="Étape">${STATS.map(x=>`<option value="${x[0]}"${x[0]===s?" selected":""}>${x[1]}</option>`).join("")}</select>
       <input class="nx" data-f="prochaine" value="${esc(r.prochaine||"")}" placeholder="Prochaine action…" aria-label="Prochaine action">
@@ -269,6 +273,28 @@ if(window.claude?.use){
   window.claude.use("db").then(db=>{
     if(!db){clearTimeout(timer);say("Connecte-toi à Claude pour voir et modifier la liste.");return}
     store={note:"",setMsgs:m=>db.doc("reglages/messages").set(m),update:(id,p)=>db.doc("contacts/"+id).update(p),add:(id,d)=>db.doc("contacts/"+id).set(d),remove:id=>db.doc("contacts/"+id).delete()};
+    window.claude.use("sample").then(async sample=>{
+      if(!sample)return;let ok=false;try{ok=!!(await sample.limits()).webSearch}catch(e){}
+      if(!ok)return;const b=$("refresh");b.hidden=false;let busy=false;
+      const norm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
+      b.addEventListener("click",async()=>{
+        if(busy)return;busy=true;b.disabled=true;b.textContent="Recherche en cours…";say("Je cherche de nouveaux contacts sur internet. Ça peut prendre une minute ou deux.");
+        const connus=rows.map(r=>r.nom).join(" ; ").slice(0,6000);
+        const prompt=`Tu aides FORMA-GARD, une formation en ligne française au métier de gardien d'immeuble, à trouver où se faire connaître gratuitement. Cherche sur le web, en français et en France, de NOUVEAUX endroits de quatre sortes : (1) "relais" : comptes ou pages TikTok, Instagram, Facebook ou LinkedIn qui ont de la visibilité et partagent gratuitement les petites entreprises des autres ; (2) "cible" : comptes, groupes, forums ou sites où se trouvent des personnes qui cherchent du travail sans diplôme, en reconversion ou en difficulté (beaucoup de mamans seules), qui ne connaissent pas ce métier ; (3) "accomp" : conseillers en insertion professionnelle, associations et groupes qui accompagnent vers l'emploi ; (4) des fils de forum ou publications publiques récentes où quelqu'un demande quel métier faire sans diplôme (type "cible"). Pense aussi à des idées inattendues. Exclus : les organismes qui forment déjà au métier de gardien, les bailleurs sociaux, les structures du handicap, les publics sortant de prison, les profils personnels de particuliers, et tout ce qui n'est pas en français. N'invente rien : ne donne que ce que tu as trouvé dans tes recherches, avec son adresse réelle. Ne redonne pas ces contacts déjà connus : ${connus}. Réponds UNIQUEMENT par un tableau JSON de 0 à 6 objets, sans texte autour, chacun avec : "nom" (nom du compte, groupe ou site), "plateforme" (exactement "TikTok", "Facebook", "Instagram", "LinkedIn" ou "Sites & forums"), "type" ("relais", "cible" ou "accomp"), "lien" (adresse complète en https), "taille" (nombre d'abonnés ou de membres si tu l'as lu, sinon ""), "quoi" (une phrase simple : ce que fait ce compte ou ce site), "utile" (une phrase simple : en quoi il peut servir et quoi y faire).`;
+        try{
+          const v=await sample.json(prompt,{webSearch:true,cache:false});
+          const arr=Array.isArray(v)?v:Array.isArray(v?.contacts)?v.contacts:[];let n=0;const vus=new Set(rows.flatMap(r=>[norm(r.nom),norm(r.lien)]).filter(Boolean));
+          for(const c of arr.slice(0,6)){
+            if(!c||!c.nom||!PLATS.includes(c.plateforme)||!TYPES[c.type])continue;
+            const lien=/^https:\/\//.test(c.lien||"")?String(c.lien).slice(0,400):"";
+            if(vus.has(norm(c.nom))||(lien&&vus.has(norm(lien))))continue;vus.add(norm(c.nom));
+            await db.doc("contacts/rech-"+Date.now().toString(36)+"-"+n).set({nom:String(c.nom).slice(0,120),plateforme:c.plateforme,type:c.type,lien,taille:String(c.taille||"").slice(0,40),quoi:String(c.quoi||"").slice(0,300),utile:String(c.utile||"").slice(0,300),note:"Trouvé par la recherche automatique : à vérifier.",statut:"a_voir",prochaine:"",ordre:400,ajout:today(),auto:true});n++;
+          }
+          say("");toastPlain(n?n+" nouveau"+(n>1?"x":"")+" contact"+(n>1?"s":"")+" ajouté"+(n>1?"s":"")+", en haut de la liste":"Rien de nouveau cette fois");
+        }catch(e){say(e?.code==="rate_limited"?"Trop de recherches d'affilée : réessaie un peu plus tard.":e?.code==="not_granted"?"La recherche n'a pas été autorisée.":"La recherche n'a pas abouti. Réessaie.")}
+        busy=false;b.disabled=false;b.textContent="Chercher des nouveaux";
+      });
+    });
     db.doc("reglages/messages").get().then(x=>{if(x.exists){msgs={...MSG0,...x.data()};drawMsgs()}}).catch(()=>{});
     db.collection("contacts").onSnapshot(s=>{clearTimeout(timer);say("");setRows(s.docs.map(x=>({id:x.id,...x.data()})))},()=>{clearTimeout(timer);say("Impossible de lire la liste pour l'instant.")});
   });
@@ -280,6 +306,21 @@ if(window.claude?.use){
   if(loc.msgs){msgs={...MSG0,...loc.msgs};drawMsgs()}
   store={note:"Enregistré sur cet appareil.",setMsgs:async m=>{loc.msgs={...m};keep()},update:async(id,p)=>{loc.etat[id]={...loc.etat[id],...p};keep()},add:async(id,d)=>{loc.ajout.push({id,...d});keep()},remove:async id=>{loc.ajout=loc.ajout.filter(r=>r.id!==id);if(!loc.suppr.includes(id))loc.suppr.push(id);keep()}};
   fetch("contacts.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{base=j;clearTimeout(timer);say("");emit()}).catch(()=>{clearTimeout(timer);say("Liste de base introuvable : seuls tes ajouts s'affichent.");emit()});
+  const VAPID="BBifMgkJxyXtC0emZkyNY3ndmz4cMuwVEXQT8B37AWgZ4twuBHjgTCdysvWAG9McG-LZp6TMdwf-7OIOD4M9X30",b64=x=>{const p="=".repeat((4-x.length%4)%4),r=atob((x+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+  const showCode=sub=>{$("codeTxt").value=JSON.stringify(sub);$("codeBox").style.display="block";$("codeBox").scrollIntoView({block:"center"})};
+  $("codeCopy").addEventListener("click",()=>copy($("codeTxt").value));$("codeClose").addEventListener("click",()=>{$("codeBox").style.display="none"});
+  if("serviceWorker" in navigator){const nb=$("notif");nb.hidden=false;
+    navigator.serviceWorker.ready.then(r=>r.pushManager?.getSubscription()).then(sub=>{if(sub)nb.textContent="Notifications activées"}).catch(()=>{});
+    nb.addEventListener("click",async()=>{
+      try{
+        if(!("PushManager" in window)||!("Notification" in window)){say("Les notifications ne marchent que dans l'appli installée sur l'écran d'accueil.");return}
+        const perm=await Notification.requestPermission();if(perm!=="granted"){say("Notifications refusées : autorise-les dans les réglages du téléphone, puis réessaie.");return}
+        const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+        if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
+        nb.textContent="Notifications activées";say("");showCode(sub);
+      }catch(e){say("Impossible d'activer les notifications : "+(e&&e.message?e.message:"erreur inconnue"))}
+    });
+  }
   if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})}
 }
 }
