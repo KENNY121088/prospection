@@ -87,11 +87,12 @@ header h1 span{white-space:nowrap;color:#5eead4}
 .row2 select,.row2 input{min-height:46px;border:0;background:var(--card);border-radius:12px;padding:0 12px;box-shadow:0 1px 2px rgba(11,31,58,.06)}
 .row2 input{flex:1 1 200px}.row2 select{flex:0 1 190px}
 .add{flex:none;border:0;background:var(--hot);color:#fff;font-weight:800;border-radius:12px;min-height:46px;padding:0 16px}.msgb{flex:none;border:0;background:var(--navy);color:#fff;font-weight:800;border-radius:12px;min-height:46px;padding:0 16px}
-@media(max-width:900px){.row2{flex-wrap:wrap}.row2 input{flex:1 1 100%}.row2 select{flex:1 1 0}}.msgb:disabled{opacity:.6}
+@media(max-width:900px){.row2{flex-wrap:wrap}.row2 input{flex:1 1 100%}.row2 select{flex:1 1 0}}.msgb:disabled{opacity:.6}.tgl{display:none}@media(max-width:700px){.tgl{display:block;width:100%;border:0;background:transparent;color:var(--soft);font-weight:800;font-size:14px;min-height:44px;margin-top:2px;text-align:left;padding:0 4px}.tools:not(.openx) .row2{display:none}.tools{padding:8px 0 2px}}
 </style>
 <div class="tools">
   <div class="wrap">
     <div class="tabs" id="tabs"></div>
+    <button class="tgl" id="tgl" aria-expanded="false">Recherche, messages, ajouter ▾</button>
     <div class="row2">
       <input id="fQ" type="search" placeholder="Chercher un nom, une note…" aria-label="Recherche">
       <select id="fStat" aria-label="Étape"></select>
@@ -243,6 +244,7 @@ drawAll();
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;drawAll()});
 $("tiles").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fType=fType===b.dataset.ty?"":b.dataset.ty;drawAll()});
 ["fStat","fQ"].forEach(i=>$(i).addEventListener("input",drawList));
+$("tgl").addEventListener("click",()=>{const o=document.querySelector(".tools").classList.toggle("openx");$("tgl").setAttribute("aria-expanded",o);$("tgl").textContent=o?"Fermer ▴":"Recherche, messages, ajouter ▾"});
 $("openAdd").addEventListener("click",()=>{$("addBox").classList.add("on");$("aNom").focus()});
 $("closeAdd").addEventListener("click",()=>$("addBox").classList.remove("on"));
 
