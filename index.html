@@ -61,6 +61,7 @@ header h1 span{white-space:nowrap;color:#5eead4}
 <style>
 #focus{margin-top:-44px}
 .now{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 18px;align-items:center}
+.card.unread{background:color-mix(in srgb,var(--tq) 16%,var(--card));box-shadow:inset 5px 0 0 var(--tq),0 1px 2px rgba(11,31,58,.05)}.card.unread h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--tq);margin-right:8px;vertical-align:middle}
 .newb{display:block;width:100%;border:0;background:var(--tq);color:#04201d;font-weight:800;border-radius:14px;min-height:48px;padding:8px 14px;margin-bottom:10px;box-shadow:var(--sh)}
 .now small{display:block;font-size:13px;font-weight:800;color:var(--hot);letter-spacing:.02em}
 .now h2{margin:2px 0;font-size:clamp(19px,2.2vw,26px);line-height:1.15;overflow-wrap:anywhere}
@@ -184,6 +185,7 @@ const msgKey=r=>{const p=r.plateforme;if(r.type==="stage")return"stage";if(r.typ
   if(p==="Sites & forums")return/forum/i.test(r.nom)?"groupe":"site";return/TikTok|Instagram/.test(p)?"commentaire":"groupe"};
 const msgFor=r=>r.msg||INFO[r.id]?.msg||msgs[msgKey(r)]||"",msgLabel=r=>(r.msg||INFO[r.id]?.msg)?"message pour ce contact":(MSG[msgKey(r)]?.[0]||"message").toLowerCase();
 const isNew=r=>!!r.auto&&r.ajout===today();
+const unread=r=>!!r.auto&&!r.vu&&(r.statut||"a_voir")==="a_voir";
 const due=r=>r.relance&&r.relance<=iso()&&!["inutile","repondu"].includes(st(r));
 const st=r=>r.statut||"a_voir";
 let INFO={};const Q=r=>r.quoi||INFO[r.id]?.quoi||"",U=r=>r.utile||INFO[r.id]?.utile||"",N=r=>(Q(r)||U(r))?"":(r.note||"");
@@ -201,14 +203,14 @@ function drawHead(){
   const dj=rows.filter(r=>r.fait===today()).length;$("day").textContent=`Aujourd'hui : ${dj} / ${GOAL}`+(dj>=GOAL?" — objectif atteint":"");$("day").classList.toggle("ok",dj>=GOAL);
   $("bar").innerHTML=STATS.slice(1).map(s=>{const c=rows.filter(r=>st(r)===s[0]).length;return c?`<i style="width:${c/(tot||1)*100}%;background:${s[2]}" title="${s[1]} : ${c}"></i>`:""}).join("");
   $("tiles").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button data-ty="${k}" aria-pressed="${fType===k}"><b>${rows.filter(r=>r.type===k).length}</b><span>${v[0]}<em>${v[1]}</em></span></button>`).join("");
-  const n=p=>p==="Tout"?rows.length:p==="Nouveaux"?rows.filter(isNew).length:p==="Meilleurs"?rows.filter(r=>r.fav).length:rows.filter(r=>r.plateforme===p).length;
-  if(!autoTab&&rows.length){autoTab=true;if(rows.some(isNew))tab="Nouveaux"}
+  const n=p=>p==="Tout"?rows.length:p==="Nouveaux"?rows.filter(r=>isNew(r)||unread(r)).length:p==="Meilleurs"?rows.filter(r=>r.fav).length:rows.filter(r=>r.plateforme===p).length;
+  if(!autoTab&&rows.length){autoTab=true;if(rows.some(unread))tab="Nouveaux"}
   $("tabs").innerHTML=["Tout","Nouveaux","Meilleurs",...PLATS].map(p=>`<button aria-pressed="${p===tab}" data-t="${esc(p)}"${p==="Nouveaux"&&n(p)&&p!==tab?' style="outline:2px solid var(--tq)"':""}><i style="--n:${p==="Meilleurs"?"#f59e0b":p==="Nouveaux"?"#0d9488":NET[p]?.[1]||"var(--tq)"}">${p==="Meilleurs"?"★":p==="Nouveaux"?"N":p==="Tout"?"":esc(NET[p]?.[0]||"")}</i>${esc(p)}<small>${n(p)}</small></button>`).join("");
 }
 function visible(){
   const s=$("fStat").value,q=$("fQ").value.trim().toLowerCase();
-  return rows.filter(r=>(tab==="Tout"||(tab==="Nouveaux"?isNew(r):tab==="Meilleurs"?r.fav:r.plateforme===tab))&&(!fType||r.type===fType)&&(!s||st(r)===s)&&(!q||[r.nom,r.note,r.prochaine,Q(r),U(r)].join(" ").toLowerCase().includes(q)))
-    .sort((a,b)=>(!!due(b)-!!due(a))||(isNew(b)-isNew(a))||(!!b.fav-!!a.fav)||PLATS.indexOf(a.plateforme)-PLATS.indexOf(b.plateforme)||(a.ordre??999)-(b.ordre??999)||String(a.nom).localeCompare(b.nom));
+  return rows.filter(r=>(tab==="Tout"||(tab==="Nouveaux"?(isNew(r)||unread(r)):tab==="Meilleurs"?r.fav:r.plateforme===tab))&&(!fType||r.type===fType)&&(!s||st(r)===s)&&(!q||[r.nom,r.note,r.prochaine,Q(r),U(r)].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>(!!due(b)-!!due(a))||(unread(b)-unread(a))||(isNew(b)-isNew(a))||(!!b.fav-!!a.fav)||PLATS.indexOf(a.plateforme)-PLATS.indexOf(b.plateforme)||(a.ordre??999)-(b.ordre??999)||String(a.nom).localeCompare(b.nom));
 }
 const okUrl=r=>/^https:\/\//.test(r.lien||"");
 const av=r=>`<div class="av" style="--n:${NET[r.plateforme]?.[1]||"#64748b"}">${esc(NET[r.plateforme]?.[0]||"?")}</div>`;
@@ -220,10 +222,10 @@ function drawNow(v){
 }
 function drawList(){
   const v=visible();drawNow(v);
-  const nn=rows.filter(isNew).length;if(nn)$("now").insertAdjacentHTML("afterbegin",`<button class="newb" data-new>${nn} nouveau${nn>1?"x":""} contact${nn>1?"s":""} aujourd'hui — voir la liste ↓</button>`);
+  const nn=rows.filter(unread).length;if(nn)$("now").insertAdjacentHTML("afterbegin",`<button class="newb" data-new>${nn} nouveau${nn>1?"x":""} contact${nn>1?"s":""} pas encore regardé${nn>1?"s":""} — voir la liste ↓</button>`);
   if(!v.length){$("list").innerHTML=`<div class="empty">${rows.length?(tab==="Nouveaux"?"Pas de nouveau contact aujourd'hui.":"Rien ne correspond à ces filtres."):"Aucun contact pour l'instant."}</div>`;return}
   $("list").innerHTML=v.map(r=>{const s=st(r);
-    return `<article class="card${open.has(r.id)?" open":""}" data-id="${esc(r.id)}">${av(r)}
+    return `<article class="card${open.has(r.id)?" open":""}${unread(r)?" unread":""}" data-id="${esc(r.id)}">${av(r)}
       <div class="bd"><h3>${esc(r.nom)}${r.fav?' <span class="best">Meilleur</span>':""}${isNew(r)?' <span class="best" style="background:var(--tq);color:#04201d">Nouveau</span>':""}</h3><p class="meta">${esc(TYPES[r.type]?.[0]||"")}<span class="sz2">${r.taille?" · "+esc(r.taille):""}</span>${N(r)?" · "+esc(N(r)):""}${due(r)?' · <span class="late">à relancer</span>':""}</p>${infoH(r)}</div>
       <div class="size">${esc(r.taille||"")}</div>
       <select class="st" data-f="statut" style="--c:${SC[s]}" aria-label="Étape">${STATS.map(x=>`<option value="${x[0]}"${x[0]===s?" selected":""}>${x[1]}</option>`).join("")}</select>
@@ -262,8 +264,10 @@ $("now").addEventListener("click",e=>{if(e.target.closest("[data-new]")){tab="No
   if(e.target.closest("[data-copy]"))copy(msgFor(r),msgLabel(r));
   else if(e.target.closest("[data-step]"))save(id,{statut:ORDER[Math.min(ORDER.indexOf(st(r))+1,ORDER.length-1)]});
   else if(e.target.closest("[data-skip]"))save(id,{statut:"inutile"})});
-$("list").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;save(e.target.closest(".card").dataset.id,{[f]:e.target.value})});
+$("list").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;const id=e.target.closest(".card").dataset.id,r=rows.find(x=>x.id===id);save(id,{[f]:e.target.value,...(r&&unread(r)?{vu:true}:{})})});
+const seen=id=>{const r=rows.find(x=>x.id===id);if(r&&unread(r)&&store)setTimeout(()=>{store.update(id,{vu:true}).catch(()=>{})},60)};
 $("list").addEventListener("click",async e=>{const c=e.target.closest(".card");if(!c)return;const id0=c.dataset.id;
+  if(!e.target.closest("select,input,[data-del],[data-fav]"))seen(id0);
   if(e.target.closest("[data-cm]")){const r=rows.find(x=>x.id===id0);if(r)copy(msgFor(r),msgLabel(r));return}
   if(e.target.closest("[data-more]")){open.has(id0)?open.delete(id0):open.add(id0);c.classList.toggle("open");return}
   if(e.target.closest("[data-fav]")){const r=rows.find(x=>x.id===id0);save(id0,{fav:!r?.fav});return}
