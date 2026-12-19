@@ -61,6 +61,7 @@ header h1 span{white-space:nowrap;color:#5eead4}
 <style>
 #focus{margin-top:-44px}
 .now{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 18px;align-items:center}
+.newb{display:block;width:100%;border:0;background:var(--tq);color:#04201d;font-weight:800;border-radius:14px;min-height:48px;padding:8px 14px;margin-bottom:10px;box-shadow:var(--sh)}
 .now small{display:block;font-size:13px;font-weight:800;color:var(--hot);letter-spacing:.02em}
 .now h2{margin:2px 0;font-size:clamp(19px,2.2vw,26px);line-height:1.15;overflow-wrap:anywhere}
 .now p{margin:0;color:var(--soft);font-size:14px}.now p.info{color:var(--ink);font-size:15px;margin-top:6px}
@@ -188,7 +189,7 @@ const st=r=>r.statut||"a_voir";
 let INFO={};const Q=r=>r.quoi||INFO[r.id]?.quoi||"",U=r=>r.utile||INFO[r.id]?.utile||"",N=r=>(Q(r)||U(r))?"":(r.note||"");
 const infoH=r=>(Q(r)?`<p class="info"><b>Ce qu'il fait :</b> ${esc(Q(r))}</p>`:"")+(U(r)?`<p class="info u"><b>Utile pour toi :</b> ${esc(U(r))}</p>`:"");
 fetch("infos.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>{INFO=j;drawList()}).catch(()=>{});
-let rows=[],tab="Tout",fType="",store=null,pendingDel=null;
+let autoTab=false,rows=[],tab="Tout",fType="",store=null,pendingDel=null;
 
 $("fStat").innerHTML='<option value="">Toutes les étapes</option>'+STATS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join("");
 $("aPlat").innerHTML=PLATS.map(p=>`<option>${p}</option>`).join("");
@@ -200,12 +201,13 @@ function drawHead(){
   const dj=rows.filter(r=>r.fait===today()).length;$("day").textContent=`Aujourd'hui : ${dj} / ${GOAL}`+(dj>=GOAL?" — objectif atteint":"");$("day").classList.toggle("ok",dj>=GOAL);
   $("bar").innerHTML=STATS.slice(1).map(s=>{const c=rows.filter(r=>st(r)===s[0]).length;return c?`<i style="width:${c/(tot||1)*100}%;background:${s[2]}" title="${s[1]} : ${c}"></i>`:""}).join("");
   $("tiles").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button data-ty="${k}" aria-pressed="${fType===k}"><b>${rows.filter(r=>r.type===k).length}</b><span>${v[0]}<em>${v[1]}</em></span></button>`).join("");
-  const n=p=>p==="Tout"?rows.length:p==="Meilleurs"?rows.filter(r=>r.fav).length:rows.filter(r=>r.plateforme===p).length;
-  $("tabs").innerHTML=["Tout","Meilleurs",...PLATS].map(p=>`<button aria-pressed="${p===tab}" data-t="${esc(p)}"><i style="--n:${p==="Meilleurs"?"#f59e0b":NET[p]?.[1]||"var(--tq)"}">${p==="Meilleurs"?"★":p==="Tout"?"":esc(NET[p]?.[0]||"")}</i>${esc(p)}<small>${n(p)}</small></button>`).join("");
+  const n=p=>p==="Tout"?rows.length:p==="Nouveaux"?rows.filter(isNew).length:p==="Meilleurs"?rows.filter(r=>r.fav).length:rows.filter(r=>r.plateforme===p).length;
+  if(!autoTab&&rows.length){autoTab=true;if(rows.some(isNew))tab="Nouveaux"}
+  $("tabs").innerHTML=["Tout","Nouveaux","Meilleurs",...PLATS].map(p=>`<button aria-pressed="${p===tab}" data-t="${esc(p)}"${p==="Nouveaux"&&n(p)&&p!==tab?' style="outline:2px solid var(--tq)"':""}><i style="--n:${p==="Meilleurs"?"#f59e0b":p==="Nouveaux"?"#0d9488":NET[p]?.[1]||"var(--tq)"}">${p==="Meilleurs"?"★":p==="Nouveaux"?"N":p==="Tout"?"":esc(NET[p]?.[0]||"")}</i>${esc(p)}<small>${n(p)}</small></button>`).join("");
 }
 function visible(){
   const s=$("fStat").value,q=$("fQ").value.trim().toLowerCase();
-  return rows.filter(r=>(tab==="Tout"||(tab==="Meilleurs"?r.fav:r.plateforme===tab))&&(!fType||r.type===fType)&&(!s||st(r)===s)&&(!q||[r.nom,r.note,r.prochaine,Q(r),U(r)].join(" ").toLowerCase().includes(q)))
+  return rows.filter(r=>(tab==="Tout"||(tab==="Nouveaux"?isNew(r):tab==="Meilleurs"?r.fav:r.plateforme===tab))&&(!fType||r.type===fType)&&(!s||st(r)===s)&&(!q||[r.nom,r.note,r.prochaine,Q(r),U(r)].join(" ").toLowerCase().includes(q)))
     .sort((a,b)=>(!!due(b)-!!due(a))||(isNew(b)-isNew(a))||(!!b.fav-!!a.fav)||PLATS.indexOf(a.plateforme)-PLATS.indexOf(b.plateforme)||(a.ordre??999)-(b.ordre??999)||String(a.nom).localeCompare(b.nom));
 }
 const okUrl=r=>/^https:\/\//.test(r.lien||"");
@@ -218,7 +220,8 @@ function drawNow(v){
 }
 function drawList(){
   const v=visible();drawNow(v);
-  if(!v.length){$("list").innerHTML=`<div class="empty">${rows.length?"Rien ne correspond à ces filtres.":"Aucun contact pour l'instant."}</div>`;return}
+  const nn=rows.filter(isNew).length;if(nn)$("now").insertAdjacentHTML("afterbegin",`<button class="newb" data-new>${nn} nouveau${nn>1?"x":""} contact${nn>1?"s":""} aujourd'hui — voir la liste ↓</button>`);
+  if(!v.length){$("list").innerHTML=`<div class="empty">${rows.length?(tab==="Nouveaux"?"Pas de nouveau contact aujourd'hui.":"Rien ne correspond à ces filtres."):"Aucun contact pour l'instant."}</div>`;return}
   $("list").innerHTML=v.map(r=>{const s=st(r);
     return `<article class="card${open.has(r.id)?" open":""}" data-id="${esc(r.id)}">${av(r)}
       <div class="bd"><h3>${esc(r.nom)}${r.fav?' <span class="best">Meilleur</span>':""}${isNew(r)?' <span class="best" style="background:var(--tq);color:#04201d">Nouveau</span>':""}</h3><p class="meta">${esc(TYPES[r.type]?.[0]||"")}<span class="sz2">${r.taille?" · "+esc(r.taille):""}</span>${N(r)?" · "+esc(N(r)):""}${due(r)?' · <span class="late">à relancer</span>':""}</p>${infoH(r)}</div>
@@ -255,7 +258,7 @@ drawMsgs();
 $("openMsg").addEventListener("click",()=>$("msgBox").classList.toggle("on"));
 $("msgs").addEventListener("change",async e=>{const k=e.target.dataset.m;if(!k)return;msgs[k]=e.target.value;try{await store?.setMsgs(msgs);say(store?.note||"")}catch(err){say("Message pas enregistré.")}});
 $("msgs").addEventListener("click",e=>{const k=e.target.dataset.cm;if(k)copy(msgs[k]||"")});
-$("now").addEventListener("click",e=>{const box=e.target.closest(".now"),id=box?.dataset.id;if(!id)return;const r=rows.find(x=>x.id===id);if(!r)return;
+$("now").addEventListener("click",e=>{if(e.target.closest("[data-new]")){tab="Nouveaux";drawAll();$("list").scrollIntoView({behavior:"smooth",block:"start"});return}const box=e.target.closest(".now"),id=box?.dataset.id;if(!id)return;const r=rows.find(x=>x.id===id);if(!r)return;
   if(e.target.closest("[data-copy]"))copy(msgFor(r),msgLabel(r));
   else if(e.target.closest("[data-step]"))save(id,{statut:ORDER[Math.min(ORDER.indexOf(st(r))+1,ORDER.length-1)]});
   else if(e.target.closest("[data-skip]"))save(id,{statut:"inutile"})});
