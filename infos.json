@@ -1,72 +1,313 @@
 {
-"tt01":{"quoi":"Victor Habchy, vidéaste très suivi. Sa bio annonce une cagnotte de Noël.","utile":"Très grosse audience grand public. Lui écrire par mail (adresse dans sa bio) ; il filme souvent sur place, à vérifier avant."},
-"tt02":{"quoi":"Média « populaire et positif qui raconte la France et ceux qui la font ».","utile":"Peut faire un sujet sur un métier méconnu. Lui proposer une histoire à raconter plutôt qu'une pub."},
-"tt03":{"quoi":"Créatrice beauté, avec sa marque VNS Beauty.","utile":"Public surtout beauté, peu lié à l'emploi. Utile seulement quand elle fait une vidéo « partagez votre business »."},
-"tt04":{"quoi":"Conseillère beauté, morphologie et image de soi.","utile":"Public surtout beauté. Utile seulement quand elle ouvre ses commentaires aux petits business."},
-"tt05":{"quoi":"Média Liik, qui fait des contenus « par Liik, pour toi ».","utile":"Audience large et jeune : proposer le métier de gardien comme piste pour ceux qui cherchent leur voie."},
-"tt06":{"quoi":"Parle de famille, de valeurs, de société et d'entrepreneuriat.","utile":"Public familial, proche de ta cible. Peut relayer une activité qui aide à trouver un métier."},
-"tt07":{"quoi":"Créatrice lifestyle.","utile":"Audience large mais pas centrée sur l'emploi. À tenter par son mail de collaboration, sans garantie."},
-"tt08":{"quoi":"Sa bio ne dit pas ce qu'il fait (seulement un contact pour les collaborations).","utile":"À regarder avant de décider : relevé parce qu'un de ses titres parlait de partager des business."},
-"tt09":{"quoi":"Commente l'actualité.","utile":"Peut en parler si c'est présenté comme une information (un métier accessible sans diplôme), pas comme une pub."},
-"tt10":{"quoi":"Aide les créateurs à réussir sur les réseaux (elle annonce 300 000 abonnés sur 4 comptes).","utile":"Peut donner de la visibilité aux petits comptes, et ses conseils servent pour tes propres vidéos."},
-"tt11":{"quoi":"Lifestyle, sport et santé mentale.","utile":"Peu de lien avec l'emploi : relais faible, à garder en dernier."},
-"tt12":{"quoi":"Va « à la rencontre de vos commerçants préférés » et les présente. Messages privés ouverts.","utile":"Le plus proche de ce que tu cherches. Lui écrire en message privé et demander s'il présente aussi une activité en ligne, sans te filmer."},
-"tt13":{"quoi":"Business, technologie et création digitale.","utile":"Public d'entrepreneurs, pas de personnes qui cherchent du travail : relais faible."},
-"tt14":{"quoi":"Bons plans, lifestyle et vlogs.","utile":"Peut présenter FORMA-GARD comme un bon plan pour trouver un métier."},
-"tt15":{"quoi":"Créatrice UGC : elle tourne des vidéos pour des marques.","utile":"Ce genre de créatrice fait souvent payer. À contacter seulement si elle propose un partage gratuit."},
-"tt16":{"quoi":"Idées de business, marketing digital et gestion.","utile":"Public d'entrepreneurs : relais faible pour trouver des élèves."},
-"tt17":{"quoi":"Partage ses passions et son quotidien.","utile":"Petit compte, donc plus accessible : elle peut répondre facilement à un message."},
-"tt21":{"quoi":"Donne des conseils pour trouver un job.","utile":"Ses abonnés cherchent du travail. Commenter ses vidéos récentes en parlant du métier de gardien."},
-"tt22":{"quoi":"Vie professionnelle et étudiante, avec le soutien du Fonds social européen.","utile":"Public jeune en orientation. Commenter, et leur proposer de présenter le métier."},
-"tt23":{"quoi":"Recruteur qui parle de recherche d'emploi.","utile":"Ses abonnés cherchent du travail. Commenter sous ses vidéos de conseils."},
-"tt24":{"quoi":"Fait découvrir des métiers (« découvre le métier de tes rêves »).","utile":"C'est exactement leur sujet : leur proposer de présenter le métier de gardien d'immeuble."},
-"tt25":{"quoi":"Parle du monde du travail aux jeunes actifs et aux alternants.","utile":"Public jeune qui démarre. Commenter sous les vidéos sur la recherche d'emploi."},
-"tt26":{"quoi":"Partage son quotidien d'intérimaire.","utile":"Abonnés en intérim, souvent en recherche d'un emploi stable : très proche de ta cible. Commenter."},
-"tt27":{"quoi":"Beauté, culture et bien-être.","utile":"Pas centré sur l'emploi : probablement peu utile, à vérifier avant d'y passer du temps."},
-"tt28":{"quoi":"Gardienne d'immeuble qui raconte son métier (d'après ses vidéos).","utile":"Ses abonnés découvrent déjà le métier. Commenter, et lui proposer de parler de la formation."},
-"tt29":{"quoi":"Bio vide : je ne sais pas encore ce qu'elle fait.","utile":"Relevée pour une vidéo sur l'emploi. À regarder avant de décider."},
-"tt30":{"quoi":"Publie des « plans taf » tous les jours à 17 h.","utile":"Abonnés qui cherchent du travail tout de suite. Commenter sous le plan du jour, peu après 17 h."},
-"tt31":{"quoi":"Conseils et offres d'intérim.","utile":"Public en recherche d'emploi. Commenter sous ses vidéos."},
-"tt32":{"quoi":"Budget, épargne et impôts.","utile":"Public qui veut mieux gérer et gagner sa vie : lien indirect. Commenter sous les vidéos sur les revenus."},
-"tt33":{"quoi":"Conseils sur l'intérim.","utile":"Public en recherche d'emploi. Commenter sous ses vidéos."},
-"tt34":{"quoi":"Accompagne des lancements de business.","utile":"Public d'entrepreneurs : peu utile pour trouver des élèves."},
-"tt35":{"quoi":"Maman solo : confiance, argent, business et conseils administratifs pour les femmes. A déjà fait une vidéo pour postuler comme gardienne.","utile":"Public de mamans seules, ta cible exacte. Commenter, et lui écrire directement."},
-"tt36":{"quoi":"Business, investissement et sport.","utile":"Petit compte, public plutôt entrepreneur : relais faible."},
-"ig01":{"quoi":"Compte nommé « pub gratuite ». Pas encore vérifié.","utile":"S'il est actif, lui envoyer ta page pour un partage gratuit."},
-"ig02":{"quoi":"Compte nommé « pub gratuite ». Pas encore vérifié.","utile":"S'il est actif, lui envoyer ta page pour un partage gratuit."},
-"ig03":{"quoi":"Compte nommé « pub gratuite ». Pas encore vérifié.","utile":"S'il est actif, lui envoyer ta page pour un partage gratuit."},
-"ig04":{"quoi":"Compte d'une appli d'offres d'emploi.","utile":"Ses abonnés cherchent du travail : commenter sous ses publications."},
-"ig05":{"quoi":"Compte d'offres d'emploi tenu par deux personnes des ressources humaines.","utile":"Ses abonnés cherchent du travail : commenter sous ses publications."},
-"fb01":{"quoi":"Groupe où chacun publie sa publicité (d'après son nom).","utile":"Tu peux y poster ton annonce toi-même, sans te montrer. Surtout d'autres vendeurs : peu d'élèves à attendre."},
-"fb02":{"quoi":"Groupe privé d'échange de publicités, de likes et de partages (d'après son nom).","utile":"Poster ton annonce et échanger des partages. Surtout d'autres vendeurs."},
-"fb03":{"quoi":"Groupe sur le marketing digital et le business (d'après son nom).","utile":"Te faire connaître auprès d'entrepreneurs ; peu de personnes qui cherchent un emploi."},
-"fb04":{"quoi":"Groupe où chacun publie la publicité de son activité (d'après son nom).","utile":"Poster ton annonce toi-même. Surtout d'autres vendeurs."},
-"fb05":{"quoi":"Groupe d'entraide et de visibilité entre auto-entrepreneurs (d'après son nom).","utile":"Présenter FORMA-GARD et demander des partages : c'est le but annoncé du groupe."},
-"fb06":{"quoi":"Réseau d'entrepreneurs (d'après son nom).","utile":"Te faire connaître et trouver des relais ; pas de chercheurs d'emploi."},
-"fb07":{"quoi":"Groupe d'entraide entre femmes entrepreneures (d'après son nom).","utile":"Demander un coup de pouce pour partager ta formation ; public féminin."},
-"fb08":{"quoi":"Groupe de mamans solos qui ont une activité (d'après son nom).","utile":"Elles connaissent d'autres mamans seules : un partage ici peut toucher ta cible."},
-"fb20":{"quoi":"Groupe d'offres et de demandes d'emploi des Yvelines. Sa description dit : postez une annonce si vous cherchez un emploi ou avez un poste.","utile":"Répondre aux personnes qui cherchent un travail sans diplôme. Pas de pub directe : le groupe est fait pour les offres et les demandes."},
-"fb21":{"quoi":"Groupe qui met en relation demandeurs d'emploi et employeurs en Île-de-France. Très actif.","utile":"Repérer les demandes d'emploi sans qualification et y répondre avec le métier de gardien."},
-"fb22":{"quoi":"Groupe d'emploi à Paris (d'après son nom).","utile":"Répondre aux personnes qui publient une demande d'emploi."},
-"fb23":{"quoi":"Très grand groupe d'offres et de recherches d'emploi (d'après son nom).","utile":"Beaucoup de monde : répondre aux demandes d'emploi, en restant utile pour ne pas être supprimée."},
-"fb24":{"quoi":"Groupe de recherche d'emploi, de stage et d'alternance à Paris (d'après son nom).","utile":"Répondre aux personnes qui cherchent, surtout celles sans diplôme."},
-"fb25":{"quoi":"Groupe d'offres d'emploi des Hauts-de-Seine (d'après son nom).","utile":"Répondre aux demandes d'emploi du 92."},
-"fb26":{"quoi":"Groupe d'emploi de Seine-Saint-Denis (d'après son nom).","utile":"Répondre aux demandes d'emploi du 93."},
-"fb27":{"quoi":"Groupe de recherche d'emploi dans toute la France (d'après son nom).","utile":"Ta formation est en ligne : tu peux répondre à des personnes de partout."},
-"fb28":{"quoi":"Grand groupe de personnes qui veulent changer de métier (d'après son nom). Très actif.","utile":"Répondre à ceux qui demandent vers quel métier se reconvertir."},
-"fb29":{"quoi":"Groupe sur la reconversion après 40 ans (d'après son nom).","utile":"Public qui cherche un nouveau métier accessible : proposer celui de gardien."},
-"fb30":{"quoi":"Groupe d'entraide pour changer de métier (d'après son nom).","utile":"Répondre aux questions « quel métier choisir ? »."},
-"fb31":{"quoi":"Groupe d'entraide sur le compte formation (CPF) et la formation professionnelle (d'après son nom).","utile":"Public qui cherche une formation. Attention : ils demanderont si la tienne est finançable par le CPF."},
-"fb32":{"quoi":"Groupe où des mamans solos se demandent quel métier faire (d'après son nom).","utile":"Le plus proche de ta cible : répondre en présentant le métier de gardien et ses avantages."},
-"fb33":{"quoi":"Groupe de mamans solos qui cherchent des revenus en plus (d'après son nom).","utile":"Proposer un vrai métier plutôt qu'un complément : répondre aux publications."},
-"fb34":{"quoi":"Groupe de mamans qui travaillent ou veulent travailler (d'après son nom).","utile":"Répondre aux mamans qui cherchent un emploi compatible avec leurs enfants."},
-"fb35":{"quoi":"Groupe de mamans qui travaillent (d'après son nom).","utile":"Répondre aux mamans qui cherchent un emploi."},
-"fb36":{"quoi":"Grand groupe d'entraide entre mamans (d'après son nom). Très actif.","utile":"Sujet large : intervenir seulement quand une maman parle de travail ou d'argent."},
-"fb37":{"quoi":"Groupe d'astuces pour mamans solos (d'après son nom).","utile":"Partager le métier comme une astuce pour s'en sortir, quand le sujet s'y prête."},
-"fb50":{"quoi":"Groupe de conseils en insertion professionnelle (d'après son nom).","utile":"Présenter la formation à des professionnels : chacun peut orienter plusieurs personnes."},
-"fb51":{"quoi":"Groupe tenu par une conseillère en insertion professionnelle.","utile":"Elle accompagne des personnes vers l'emploi : lui présenter la formation."},
-"fb52":{"quoi":"Groupe de conseillers en insertion professionnelle (d'après son nom).","utile":"Présenter le métier de gardien comme une piste à proposer à leur public."},
-"fb53":{"quoi":"Groupe privé de conseillers en insertion et de formateurs (d'après son nom).","utile":"Te faire connaître des conseillers ; il faut d'abord être acceptée dans le groupe."},
-"fb54":{"quoi":"Groupe sur la formation et l'insertion professionnelle (d'après son nom).","utile":"Présenter la formation à des personnes du secteur."},
-"fb55":{"quoi":"Groupe sur la formation et l'insertion professionnelle (d'après son nom).","utile":"Présenter la formation à des personnes du secteur."}
+ "tt01": {
+  "quoi": "Victor Habchy, vidéaste très suivi. Sa bio annonce une cagnotte de Noël.",
+  "utile": "Très grosse audience grand public. Lui écrire par mail (adresse dans sa bio) ; il filme souvent sur place, à vérifier avant."
+ },
+ "tt02": {
+  "quoi": "Média « populaire et positif qui raconte la France et ceux qui la font ».",
+  "utile": "Peut faire un sujet sur un métier méconnu. Lui proposer une histoire à raconter plutôt qu'une pub."
+ },
+ "tt03": {
+  "quoi": "Créatrice beauté, avec sa marque VNS Beauty.",
+  "utile": "Public surtout beauté, peu lié à l'emploi. Utile seulement quand elle fait une vidéo « partagez votre business »."
+ },
+ "tt04": {
+  "quoi": "Conseillère beauté, morphologie et image de soi.",
+  "utile": "Public surtout beauté. Utile seulement quand elle ouvre ses commentaires aux petits business."
+ },
+ "tt05": {
+  "quoi": "Média Liik, qui fait des contenus « par Liik, pour toi ».",
+  "utile": "Audience large et jeune : proposer le métier de gardien comme piste pour ceux qui cherchent leur voie."
+ },
+ "tt06": {
+  "quoi": "Parle de famille, de valeurs, de société et d'entrepreneuriat.",
+  "utile": "Public familial, proche de ta cible. Peut relayer une activité qui aide à trouver un métier."
+ },
+ "tt07": {
+  "quoi": "Créatrice lifestyle.",
+  "utile": "Audience large mais pas centrée sur l'emploi. À tenter par son mail de collaboration, sans garantie."
+ },
+ "tt08": {
+  "quoi": "Sa bio ne dit pas ce qu'il fait (seulement un contact pour les collaborations).",
+  "utile": "À regarder avant de décider : relevé parce qu'un de ses titres parlait de partager des business."
+ },
+ "tt09": {
+  "quoi": "Commente l'actualité.",
+  "utile": "Peut en parler si c'est présenté comme une information (un métier accessible sans diplôme), pas comme une pub."
+ },
+ "tt10": {
+  "quoi": "Aide les créateurs à réussir sur les réseaux (elle annonce 300 000 abonnés sur 4 comptes).",
+  "utile": "Peut donner de la visibilité aux petits comptes, et ses conseils servent pour tes propres vidéos."
+ },
+ "tt11": {
+  "quoi": "Lifestyle, sport et santé mentale.",
+  "utile": "Peu de lien avec l'emploi : relais faible, à garder en dernier."
+ },
+ "tt12": {
+  "quoi": "Va « à la rencontre de vos commerçants préférés » et les présente. Messages privés ouverts.",
+  "utile": "Le plus proche de ce que tu cherches. Lui écrire en message privé et demander s'il présente aussi une activité en ligne, sans te filmer.",
+  "msg": "Bonjour, vous allez à la rencontre des commerçants et vous les mettez en avant : c'est ce qui nous a donné envie de vous écrire. FORMA-GARD est une petite entreprise française qui forme en ligne au métier de gardien d'immeuble, pour des personnes sans diplôme qui cherchent un emploi stable. Accepteriez-vous de la présenter à votre communauté ? Tout est sur forma-gard.com. Merci pour ce que vous faites.\nL'équipe FORMA-GARD"
+ },
+ "tt13": {
+  "quoi": "Business, technologie et création digitale.",
+  "utile": "Public d'entrepreneurs, pas de personnes qui cherchent du travail : relais faible."
+ },
+ "tt14": {
+  "quoi": "Bons plans, lifestyle et vlogs.",
+  "utile": "Peut présenter FORMA-GARD comme un bon plan pour trouver un métier."
+ },
+ "tt15": {
+  "quoi": "Créatrice UGC : elle tourne des vidéos pour des marques.",
+  "utile": "Ce genre de créatrice fait souvent payer. À contacter seulement si elle propose un partage gratuit."
+ },
+ "tt16": {
+  "quoi": "Idées de business, marketing digital et gestion.",
+  "utile": "Public d'entrepreneurs : relais faible pour trouver des élèves."
+ },
+ "tt17": {
+  "quoi": "Partage ses passions et son quotidien.",
+  "utile": "Petit compte, donc plus accessible : elle peut répondre facilement à un message."
+ },
+ "tt21": {
+  "quoi": "Donne des conseils pour trouver un job.",
+  "utile": "Ses abonnés cherchent du travail. Commenter ses vidéos récentes en parlant du métier de gardien.",
+  "msg": "Bonjour, vos conseils aident vraiment les gens à trouver un job. Une piste que beaucoup ne connaissent pas : le métier de gardien d'immeuble, accessible sans diplôme. Nous proposons une formation en ligne pour s'y préparer, avec entraînement aux entretiens (forma-gard.com). Seriez-vous d'accord pour en parler dans une vidéo ?\nL'équipe FORMA-GARD"
+ },
+ "tt22": {
+  "quoi": "Vie professionnelle et étudiante, avec le soutien du Fonds social européen.",
+  "utile": "Public jeune en orientation. Commenter, et leur proposer de présenter le métier.",
+  "msg": "Bonjour, vous accompagnez des jeunes dans leur vie professionnelle. Une piste peu connue : le métier de gardien d'immeuble, accessible sans diplôme, avec une formation en ligne pour s'y préparer (forma-gard.com). Pourrions-nous vous la présenter pour votre communauté ?\nL'équipe FORMA-GARD"
+ },
+ "tt23": {
+  "quoi": "Recruteur qui parle de recherche d'emploi.",
+  "utile": "Ses abonnés cherchent du travail. Commenter sous ses vidéos de conseils."
+ },
+ "tt24": {
+  "quoi": "Fait découvrir des métiers (« découvre le métier de tes rêves »).",
+  "utile": "C'est exactement leur sujet : leur proposer de présenter le métier de gardien d'immeuble.",
+  "msg": "Bonjour, vous faites découvrir des métiers à votre communauté. Voici un métier dont on parle très peu : gardien d'immeuble. Il est accessible sans diplôme, les offres existent dans toute la France, et nous le préparons par une formation en ligne (forma-gard.com). Auriez-vous envie d'en faire une vidéo « découvre le métier » ? Nous pouvons vous donner tout ce qu'il faut.\nL'équipe FORMA-GARD"
+ },
+ "tt25": {
+  "quoi": "Parle du monde du travail aux jeunes actifs et aux alternants.",
+  "utile": "Public jeune qui démarre. Commenter sous les vidéos sur la recherche d'emploi."
+ },
+ "tt26": {
+  "quoi": "Partage son quotidien d'intérimaire.",
+  "utile": "Abonnés en intérim, souvent en recherche d'un emploi stable : très proche de ta cible. Commenter.",
+  "msg": "Bonjour, votre quotidien d'intérimaire parle à beaucoup de gens qui cherchent un emploi plus stable. Une piste à leur montrer : le métier de gardien d'immeuble, sans diplôme exigé, avec une formation en ligne (forma-gard.com). Seriez-vous d'accord pour en parler dans une vidéo ?\nL'équipe FORMA-GARD"
+ },
+ "tt27": {
+  "quoi": "Beauté, culture et bien-être.",
+  "utile": "Pas centré sur l'emploi : probablement peu utile, à vérifier avant d'y passer du temps."
+ },
+ "tt28": {
+  "quoi": "Gardienne d'immeuble qui raconte son métier (d'après ses vidéos).",
+  "utile": "Ses abonnés découvrent déjà le métier. Commenter, et lui proposer de parler de la formation.",
+  "msg": "Bonjour, vos vidéos sur le métier de gardienne d'immeuble montrent ce métier de l'intérieur. Nous avons créé une formation en ligne pour préparer les personnes qui veulent le faire (forma-gard.com). Seriez-vous d'accord pour qu'on échange sur une façon de la faire connaître à ceux qui vous suivent ?\nL'équipe FORMA-GARD"
+ },
+ "tt29": {
+  "quoi": "Bio vide : je ne sais pas encore ce qu'elle fait.",
+  "utile": "Relevée pour une vidéo sur l'emploi. À regarder avant de décider."
+ },
+ "tt30": {
+  "quoi": "Publie des « plans taf » tous les jours à 17 h.",
+  "utile": "Abonnés qui cherchent du travail tout de suite. Commenter sous le plan du jour, peu après 17 h.",
+  "msg": "Bonjour, vos « plans taf » du soir sont suivis par des gens qui cherchent vraiment du travail. Voici une piste à y mettre : gardien d'immeuble, accessible sans diplôme, avec une formation en ligne pour s'y préparer (forma-gard.com). Accepteriez-vous de la partager un jour dans vos plans ?\nL'équipe FORMA-GARD"
+ },
+ "tt31": {
+  "quoi": "Conseils et offres d'intérim.",
+  "utile": "Public en recherche d'emploi. Commenter sous ses vidéos.",
+  "msg": "Bonjour, vos conseils et offres d'intérim sont suivis par des gens qui veulent travailler vite. Une piste stable à leur proposer : gardien d'immeuble, sans diplôme exigé, avec une formation en ligne (forma-gard.com). Auriez-vous envie d'en parler à votre communauté ?\nL'équipe FORMA-GARD"
+ },
+ "tt32": {
+  "quoi": "Budget, épargne et impôts.",
+  "utile": "Public qui veut mieux gérer et gagner sa vie : lien indirect. Commenter sous les vidéos sur les revenus."
+ },
+ "tt33": {
+  "quoi": "Conseils sur l'intérim.",
+  "utile": "Public en recherche d'emploi. Commenter sous ses vidéos.",
+  "msg": "Bonjour, vos conseils sur l'intérim aident beaucoup de personnes. Pour celles qui cherchent un poste plus stable, le métier de gardien d'immeuble est une piste accessible sans diplôme, avec une formation en ligne (forma-gard.com). Pourriez-vous en parler à votre communauté ?\nL'équipe FORMA-GARD"
+ },
+ "tt34": {
+  "quoi": "Accompagne des lancements de business.",
+  "utile": "Public d'entrepreneurs : peu utile pour trouver des élèves."
+ },
+ "tt35": {
+  "quoi": "Maman solo : confiance, argent, business et conseils administratifs pour les femmes. A déjà fait une vidéo pour postuler comme gardienne.",
+  "utile": "Public de mamans seules, ta cible exacte. Commenter, et lui écrire directement.",
+  "msg": "Bonjour, vos conseils parlent à beaucoup de mamans seules qui veulent s'en sortir. Nous proposons une formation en ligne au métier de gardien d'immeuble, sans diplôme exigé, pour retrouver un emploi stable (forma-gard.com). Accepteriez-vous d'en parler à votre communauté ?\nL'équipe FORMA-GARD"
+ },
+ "tt36": {
+  "quoi": "Business, investissement et sport.",
+  "utile": "Petit compte, public plutôt entrepreneur : relais faible."
+ },
+ "ig01": {
+  "quoi": "Compte nommé « pub gratuite ». Pas encore vérifié.",
+  "utile": "S'il est actif, lui envoyer ta page pour un partage gratuit."
+ },
+ "ig02": {
+  "quoi": "Compte nommé « pub gratuite ». Pas encore vérifié.",
+  "utile": "S'il est actif, lui envoyer ta page pour un partage gratuit."
+ },
+ "ig03": {
+  "quoi": "Compte nommé « pub gratuite ». Pas encore vérifié.",
+  "utile": "S'il est actif, lui envoyer ta page pour un partage gratuit."
+ },
+ "ig04": {
+  "quoi": "Compte d'une appli d'offres d'emploi.",
+  "utile": "Ses abonnés cherchent du travail : commenter sous ses publications.",
+  "msg": "Bonjour, votre appli met en relation des personnes et des offres d'emploi. Les offres de gardien d'immeuble sont nombreuses mais les candidats formés sont rares : nous proposons une formation en ligne au métier (forma-gard.com). Pourrions-nous parler d'un partenariat ou d'une mention ?\nL'équipe FORMA-GARD"
+ },
+ "ig05": {
+  "quoi": "Compte d'offres d'emploi tenu par deux personnes des ressources humaines.",
+  "utile": "Ses abonnés cherchent du travail : commenter sous ses publications.",
+  "msg": "Bonjour, vous publiez des offres d'emploi. Le métier de gardien d'immeuble recrute dans toute la France et reste peu connu des candidats. Nous proposons une formation en ligne pour s'y préparer (forma-gard.com). Seriez-vous d'accord pour la mentionner à côté de ces offres ?\nL'équipe FORMA-GARD"
+ },
+ "fb01": {
+  "quoi": "Groupe où chacun publie sa publicité (d'après son nom).",
+  "utile": "Tu peux y poster ton annonce toi-même, sans te montrer. Surtout d'autres vendeurs : peu d'élèves à attendre."
+ },
+ "fb02": {
+  "quoi": "Groupe privé d'échange de publicités, de likes et de partages (d'après son nom).",
+  "utile": "Poster ton annonce et échanger des partages. Surtout d'autres vendeurs."
+ },
+ "fb03": {
+  "quoi": "Groupe sur le marketing digital et le business (d'après son nom).",
+  "utile": "Te faire connaître auprès d'entrepreneurs ; peu de personnes qui cherchent un emploi."
+ },
+ "fb04": {
+  "quoi": "Groupe où chacun publie la publicité de son activité (d'après son nom).",
+  "utile": "Poster ton annonce toi-même. Surtout d'autres vendeurs."
+ },
+ "fb05": {
+  "quoi": "Groupe d'entraide et de visibilité entre auto-entrepreneurs (d'après son nom).",
+  "utile": "Présenter FORMA-GARD et demander des partages : c'est le but annoncé du groupe."
+ },
+ "fb06": {
+  "quoi": "Réseau d'entrepreneurs (d'après son nom).",
+  "utile": "Te faire connaître et trouver des relais ; pas de chercheurs d'emploi."
+ },
+ "fb07": {
+  "quoi": "Groupe d'entraide entre femmes entrepreneures (d'après son nom).",
+  "utile": "Demander un coup de pouce pour partager ta formation ; public féminin."
+ },
+ "fb08": {
+  "quoi": "Groupe de mamans solos qui ont une activité (d'après son nom).",
+  "utile": "Elles connaissent d'autres mamans seules : un partage ici peut toucher ta cible."
+ },
+ "fb20": {
+  "quoi": "Groupe d'offres et de demandes d'emploi des Yvelines. Sa description dit : postez une annonce si vous cherchez un emploi ou avez un poste.",
+  "utile": "Répondre aux personnes qui cherchent un travail sans diplôme. Pas de pub directe : le groupe est fait pour les offres et les demandes."
+ },
+ "fb21": {
+  "quoi": "Groupe qui met en relation demandeurs d'emploi et employeurs en Île-de-France. Très actif.",
+  "utile": "Repérer les demandes d'emploi sans qualification et y répondre avec le métier de gardien."
+ },
+ "fb22": {
+  "quoi": "Groupe d'emploi à Paris (d'après son nom).",
+  "utile": "Répondre aux personnes qui publient une demande d'emploi."
+ },
+ "fb23": {
+  "quoi": "Très grand groupe d'offres et de recherches d'emploi (d'après son nom).",
+  "utile": "Beaucoup de monde : répondre aux demandes d'emploi, en restant utile pour ne pas être supprimée."
+ },
+ "fb24": {
+  "quoi": "Groupe de recherche d'emploi, de stage et d'alternance à Paris (d'après son nom).",
+  "utile": "Répondre aux personnes qui cherchent, surtout celles sans diplôme."
+ },
+ "fb25": {
+  "quoi": "Groupe d'offres d'emploi des Hauts-de-Seine (d'après son nom).",
+  "utile": "Répondre aux demandes d'emploi du 92."
+ },
+ "fb26": {
+  "quoi": "Groupe d'emploi de Seine-Saint-Denis (d'après son nom).",
+  "utile": "Répondre aux demandes d'emploi du 93."
+ },
+ "fb27": {
+  "quoi": "Groupe de recherche d'emploi dans toute la France (d'après son nom).",
+  "utile": "Ta formation est en ligne : tu peux répondre à des personnes de partout."
+ },
+ "fb28": {
+  "quoi": "Grand groupe de personnes qui veulent changer de métier (d'après son nom). Très actif.",
+  "utile": "Répondre à ceux qui demandent vers quel métier se reconvertir."
+ },
+ "fb29": {
+  "quoi": "Groupe sur la reconversion après 40 ans (d'après son nom).",
+  "utile": "Public qui cherche un nouveau métier accessible : proposer celui de gardien."
+ },
+ "fb30": {
+  "quoi": "Groupe d'entraide pour changer de métier (d'après son nom).",
+  "utile": "Répondre aux questions « quel métier choisir ? »."
+ },
+ "fb31": {
+  "quoi": "Groupe d'entraide sur le compte formation (CPF) et la formation professionnelle (d'après son nom).",
+  "utile": "Public qui cherche une formation. Attention : ils demanderont si la tienne est finançable par le CPF."
+ },
+ "fb32": {
+  "quoi": "Groupe où des mamans solos se demandent quel métier faire (d'après son nom).",
+  "utile": "Le plus proche de ta cible : répondre en présentant le métier de gardien et ses avantages."
+ },
+ "fb33": {
+  "quoi": "Groupe de mamans solos qui cherchent des revenus en plus (d'après son nom).",
+  "utile": "Proposer un vrai métier plutôt qu'un complément : répondre aux publications."
+ },
+ "fb34": {
+  "quoi": "Groupe de mamans qui travaillent ou veulent travailler (d'après son nom).",
+  "utile": "Répondre aux mamans qui cherchent un emploi compatible avec leurs enfants."
+ },
+ "fb35": {
+  "quoi": "Groupe de mamans qui travaillent (d'après son nom).",
+  "utile": "Répondre aux mamans qui cherchent un emploi."
+ },
+ "fb36": {
+  "quoi": "Grand groupe d'entraide entre mamans (d'après son nom). Très actif.",
+  "utile": "Sujet large : intervenir seulement quand une maman parle de travail ou d'argent."
+ },
+ "fb37": {
+  "quoi": "Groupe d'astuces pour mamans solos (d'après son nom).",
+  "utile": "Partager le métier comme une astuce pour s'en sortir, quand le sujet s'y prête."
+ },
+ "fb50": {
+  "quoi": "Groupe de conseils en insertion professionnelle (d'après son nom).",
+  "utile": "Présenter la formation à des professionnels : chacun peut orienter plusieurs personnes."
+ },
+ "fb51": {
+  "quoi": "Groupe tenu par une conseillère en insertion professionnelle.",
+  "utile": "Elle accompagne des personnes vers l'emploi : lui présenter la formation.",
+  "msg": "Bonjour Carine, nous sommes FORMA-GARD, une formation en ligne au métier de gardien d'immeuble, accessible sans diplôme. Votre groupe réunit des conseillers en insertion : pourrions-nous y présenter la formation, ou vous en parler par message ? Tout est sur forma-gard.com.\nL'équipe FORMA-GARD"
+ },
+ "fb52": {
+  "quoi": "Groupe de conseillers en insertion professionnelle (d'après son nom).",
+  "utile": "Présenter le métier de gardien comme une piste à proposer à leur public."
+ },
+ "fb53": {
+  "quoi": "Groupe privé de conseillers en insertion et de formateurs (d'après son nom).",
+  "utile": "Te faire connaître des conseillers ; il faut d'abord être acceptée dans le groupe."
+ },
+ "fb54": {
+  "quoi": "Groupe sur la formation et l'insertion professionnelle (d'après son nom).",
+  "utile": "Présenter la formation à des personnes du secteur."
+ },
+ "fb55": {
+  "quoi": "Groupe sur la formation et l'insertion professionnelle (d'après son nom).",
+  "utile": "Présenter la formation à des personnes du secteur."
+ },
+ "sf01": {
+  "msg": "Une piste à laquelle on ne pense pas toujours : le métier de gardien d'immeuble. Il est accessible sans diplôme, il y a des offres dans beaucoup de villes, et des formations en ligne existent pour s'y préparer, par exemple FORMA-GARD (forma-gard.com). Cela peut valoir le coup de regarder les offres près de chez vous."
+ },
+ "sf03": {
+  "msg": "Bonjour, nous sommes FORMA-GARD, une formation en ligne au métier de gardien d'immeuble. Vos bénévoles accompagnent des personnes qui cherchent un emploi : ce métier est accessible sans diplôme et peu connu. Pourriez-vous le faire connaître aux personnes que vous suivez ? Nous pouvons envoyer une courte présentation à vos bénévoles (forma-gard.com).\nL'équipe FORMA-GARD"
+ },
+ "auto-20261219-2": {
+  "msg": "Bonjour, nous sommes FORMA-GARD, une formation en ligne au métier de gardien d'immeuble, accessible sans diplôme. Vous aidez des parents qui cherchent un emploi ou une formation : pouvons-nous vous présenter cette piste, pour que vos équipes la proposent aux familles qui en auraient besoin ? Tout est sur forma-gard.com.\nL'équipe FORMA-GARD"
+ },
+ "auto-20261219-1": {
+  "msg": "Bonjour, vos lectrices cherchent une reconversion sans diplôme. Voici un métier dont on parle peu : gardien d'immeuble. Nous proposons une formation en ligne pour s'y préparer (forma-gard.com). Seriez-vous d'accord pour le mentionner, ou pour que nous vous écrivions un court article ?\nL'équipe FORMA-GARD"
+ },
+ "li-20261219-6": {
+  "msg": "Bonjour Madame, nous sommes FORMA-GARD, une formation en ligne au métier de gardien d'immeuble, accessible sans diplôme. Les jeunes que vos équipes suivent cherchent souvent un premier emploi stable : pourrions-nous présenter la formation à vos conseillers, en quinze minutes ? Informations sur forma-gard.com.\nL'équipe FORMA-GARD"
+ },
+ "li-20261219-7": {
+  "msg": "Bonjour Madame, nous sommes FORMA-GARD, une formation en ligne au métier de gardien d'immeuble. Votre pôle accompagne des personnes en insertion, dont des mères seules : ce métier est accessible sans diplôme. Pourrions-nous vous présenter la formation ? Détails sur forma-gard.com.\nL'équipe FORMA-GARD"
+ }
 }
