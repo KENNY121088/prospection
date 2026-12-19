@@ -1,8 +1,13 @@
 name: Recherche du matin
 on:
   schedule:
-    - cron: '40 6 * * *'
+    - cron: '30 8 * * *'
   workflow_dispatch:
+    inputs:
+      forcer:
+        description: 'Lancer meme si Claude a deja cherche'
+        type: boolean
+        default: true
 permissions:
   contents: write
 concurrency:
@@ -21,6 +26,7 @@ jobs:
         run: node recherche.js
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCER: ${{ inputs.forcer && '1' || '0' }}
       - name: Enregistrer
         id: save
         run: |

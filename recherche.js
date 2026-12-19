@@ -7,6 +7,9 @@ const PLATS=["TikTok","Facebook","Instagram","LinkedIn","Sites & forums"],TYPES=
 const norm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
 const contacts=JSON.parse(fs.readFileSync("contacts.json","utf8"));
+const aujourdhui=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris"}).format(new Date());
+// Secours : si Claude a deja trouve des contacts ce matin, on ne lance rien (et on ne depense rien).
+if(process.env.FORCER!=="1"&&contacts.some(r=>r.auto&&r.ajout===aujourdhui)){console.log("Des contacts ont deja ete ajoutes aujourd'hui : pas besoin du secours.");process.exit(0)}
 const connus=contacts.map(r=>r.nom).join(" ; ").slice(0,6000);
 const ANGLES=["les comptes TikTok et Instagram qui mettent gratuitement en avant les petites entreprises","les groupes Facebook publics d'entraide pour trouver un emploi sans diplome","les sites et forums de reconversion professionnelle et de retour a l'emploi","les associations et conseillers qui accompagnent les mamans seules vers l'emploi","les pages et groupes d'insertion professionnelle hors Ile-de-France","les comptes qui parlent de metiers qui recrutent sans diplome","les blogs, lettres d'information et podcasts sur l'emploi et la reconversion"];
 const angle=ANGLES[new Date().getDay()%ANGLES.length];
