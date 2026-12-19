@@ -2,7 +2,7 @@
 const fs=require("fs");
 const KEY=process.env.GEMINI_API_KEY;
 if(!KEY){console.log("Pas de cle Gemini : recherche non lancee.");process.exit(0)}
-const MODELS=(process.env.GEMINI_MODELS||"gemini-2.5-flash-lite,gemini-2.5-flash,gemini-flash-lite-latest,gemini-flash-latest").split(",");
+const MODELS=(process.env.GEMINI_MODELS||"gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-flash-latest").split(",");
 const PLATS=["TikTok","Facebook","Instagram","LinkedIn","Sites & forums"],TYPES=["relais","cible","accomp"];
 const norm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
@@ -22,6 +22,7 @@ async function ask(model){
   const j=JSON.parse(t),c=j.candidates&&j.candidates[0];
   const txt=((c&&c.content&&c.content.parts)||[]).map(p=>p.text||"").join("");
   const cherche=!!(c&&c.groundingMetadata&&((c.groundingMetadata.webSearchQueries||[]).length||(c.groundingMetadata.groundingChunks||[]).length));
+  if(process.env.DEBUG==="1")console.log("DEBUG cles="+Object.keys(c||{}).join(",")+" | meta="+JSON.stringify(c&&c.groundingMetadata||null).slice(0,600)+" | fin="+(c&&c.finishReason)+" | texte="+txt.slice(0,400).replace(/\s+/g," "));
   return{txt,cherche};
 }
 function parse(txt){const a=txt.indexOf("["),b=txt.lastIndexOf("]");if(a<0||b<=a)return[];try{const v=JSON.parse(txt.slice(a,b+1));return Array.isArray(v)?v:[]}catch(e){return[]}}
