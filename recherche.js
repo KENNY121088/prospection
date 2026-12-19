@@ -2,7 +2,7 @@
 const fs=require("fs");
 const KEY=process.env.GEMINI_API_KEY;
 if(!KEY){console.log("Pas de cle Gemini : recherche non lancee.");process.exit(0)}
-const MODELS=(process.env.GEMINI_MODELS||"gemini-3.5-flash-lite,gemini-flash-lite-latest,gemini-flash-latest").split(",");
+const MODELS=(process.env.GEMINI_MODELS||"gemini-flash-latest,gemini-3.5-flash,gemini-3.5-flash-lite").split(",");
 const PLATS=["TikTok","Facebook","Instagram","LinkedIn","Sites & forums"],TYPES=["relais","cible","accomp"];
 const norm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
