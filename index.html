@@ -78,7 +78,7 @@ header h1 span{white-space:nowrap;color:#5eead4}
 .tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);padding:12px 0 10px;margin-top:10px}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .tabs button{flex:none;border:0;background:var(--card);border-radius:22px;padding:0 14px;min-height:44px;font-weight:600;display:flex;align-items:center;gap:7px;box-shadow:0 1px 2px rgba(11,31,58,.06)}
-.tabs button i{width:9px;height:9px;border-radius:50%;background:var(--n,var(--tq))}
+.tabs button i{min-width:22px;height:22px;padding:0 5px;border-radius:50%;background:var(--n,var(--tq));color:#fff;font-style:normal;font-size:11px;font-weight:800;display:inline-grid;place-items:center;margin-right:2px}
 .tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
 .tabs small{opacity:.65}
 .row2{display:flex;gap:8px;margin-top:8px}
@@ -198,7 +198,7 @@ function drawHead(){
   $("bar").innerHTML=STATS.slice(1).map(s=>{const c=rows.filter(r=>st(r)===s[0]).length;return c?`<i style="width:${c/(tot||1)*100}%;background:${s[2]}" title="${s[1]} : ${c}"></i>`:""}).join("");
   $("tiles").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button data-ty="${k}" aria-pressed="${fType===k}"><b>${rows.filter(r=>r.type===k).length}</b><span>${v[0]}<em>${v[1]}</em></span></button>`).join("");
   const n=p=>p==="Tout"?rows.length:p==="Meilleurs"?rows.filter(r=>r.fav).length:rows.filter(r=>r.plateforme===p).length;
-  $("tabs").innerHTML=["Tout","Meilleurs",...PLATS].map(p=>`<button aria-pressed="${p===tab}" data-t="${esc(p)}"><i style="--n:${p==="Meilleurs"?"#f59e0b":NET[p]?.[1]||"var(--tq)"}"></i>${esc(p)}<small>${n(p)}</small></button>`).join("");
+  $("tabs").innerHTML=["Tout","Meilleurs",...PLATS].map(p=>`<button aria-pressed="${p===tab}" data-t="${esc(p)}"><i style="--n:${p==="Meilleurs"?"#f59e0b":NET[p]?.[1]||"var(--tq)"}">${p==="Meilleurs"?"★":p==="Tout"?"":esc(NET[p]?.[0]||"")}</i>${esc(p)}<small>${n(p)}</small></button>`).join("");
 }
 function visible(){
   const s=$("fStat").value,q=$("fQ").value.trim().toLowerCase();
