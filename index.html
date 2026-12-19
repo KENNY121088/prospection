@@ -309,6 +309,7 @@ if(window.claude?.use){
   const VAPID="BBifMgkJxyXtC0emZkyNY3ndmz4cMuwVEXQT8B37AWgZ4twuBHjgTCdysvWAG9McG-LZp6TMdwf-7OIOD4M9X30",b64=x=>{const p="=".repeat((4-x.length%4)%4),r=atob((x+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
   const showCode=sub=>{$("codeTxt").value=JSON.stringify(sub);$("codeBox").style.display="block";$("codeBox").scrollIntoView({block:"center"})};
   $("codeCopy").addEventListener("click",()=>copy($("codeTxt").value));$("codeClose").addEventListener("click",()=>{$("codeBox").style.display="none"});
+  const clr=()=>{try{navigator.clearAppBadge&&navigator.clearAppBadge().catch(()=>{})}catch(e){}};clr();document.addEventListener("visibilitychange",()=>{if(!document.hidden)clr()});addEventListener("focus",clr);
   if("serviceWorker" in navigator){const nb=$("notif");nb.hidden=false;
     navigator.serviceWorker.ready.then(r=>r.pushManager?.getSubscription()).then(sub=>{if(sub)nb.textContent="Notifications activées"}).catch(()=>{});
     nb.addEventListener("click",async()=>{
