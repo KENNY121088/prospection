@@ -1483,5 +1483,53 @@
   "taille": "",
   "type": "accomp",
   "utile": "Touche beaucoup de mamans seules : demande-leur par le formulaire si elles peuvent relayer une idée de métier (ce n'est pas un service d'emploi)."
+ },
+ {
+  "id": "auto-20261229-1",
+  "nom": "Le Mouvement des Régies (Régies de quartier)",
+  "plateforme": "Sites & forums",
+  "type": "accomp",
+  "lien": "https://www.avise.org/annuaire-des-acteurs/le-mouvement-des-regies",
+  "taille": "130 Régies",
+  "quoi": "Réseau national des Régies de quartier et de territoire, qui font de l'insertion par l'activité économique au plus près des habitants.",
+  "utile": "Repère la Régie la plus proche et propose la formation à ses accompagnateurs comme une suite possible pour les habitants qu'ils suivent.",
+  "note": "Trouvé par la recherche du matin : à vérifier.",
+  "statut": "a_voir",
+  "prochaine": "",
+  "ordre": 500,
+  "ajout": "29/12/2026",
+  "auto": true
+ },
+ {
+  "id": "auto-20261229-2",
+  "nom": "AVEQ – Aller Vers l'Emploi dans les Quartiers (Paris)",
+  "plateforme": "Sites & forums",
+  "type": "accomp",
+  "lien": "https://www.paris.fr/pages/aveq-dans-les-quartiers-populaires-de-paris-l-acces-a-l-emploi-commence-par-une-rencontre-31420",
+  "taille": "",
+  "quoi": "Programme parisien où des médiateurs emploi vont à la rencontre des habitants des quartiers populaires et les orientent.",
+  "utile": "Les médiateurs voient des personnes qui ne poussent pas la porte des structures : présente-leur le métier de gardien via le formulaire de contact de la Ville.",
+  "note": "Trouvé par la recherche du matin : à vérifier.",
+  "statut": "a_voir",
+  "prochaine": "",
+  "ordre": 500,
+  "ajout": "29/12/2026",
+  "auto": true
+ },
+ {
+  "id": "auto-20261229-3",
+  "nom": "Moi & Mes Enfants (tiers-lieu parents solos, Paris 13e)",
+  "plateforme": "Sites & forums",
+  "type": "accomp",
+  "lien": "https://www.paris.fr/pages/moi-et-mes-enfants-un-lieu-comme-une-maison-pour-les-familles-monoparentales-22832",
+  "taille": "",
+  "quoi": "Lieu pour les familles monoparentales avec garderie, ateliers et accompagnement des mères vers un projet professionnel.",
+  "utile": "Propose à l'association un atelier ou une présentation du métier de gardien pour les mamans seules qu'elle accompagne.",
+  "note": "Trouvé par la recherche du matin : à vérifier.",
+  "statut": "a_voir",
+  "prochaine": "",
+  "ordre": 500,
+  "ajout": "29/12/2026",
+  "auto": true
  }
 ]
