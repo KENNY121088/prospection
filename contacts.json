@@ -1531,5 +1531,37 @@
   "ordre": 500,
   "ajout": "29/12/2026",
   "auto": true
+ },
+ {
+  "id": "auto-20261230-1",
+  "nom": "Somum Sessions",
+  "plateforme": "Sites & forums",
+  "type": "accomp",
+  "lien": "https://somumsessions.fr/",
+  "taille": "",
+  "quoi": "Association lyonnaise qui aide les mamans solos sur l'emploi, la formation et la reconversion, avec des ateliers et des webinaires.",
+  "utile": "Elle touche directement des mères seules en recherche de métier : lui écrire pour présenter la formation et demander si elle peut relayer l'information.",
+  "note": "Trouvé par la recherche du matin : à vérifier.",
+  "statut": "a_voir",
+  "prochaine": "",
+  "ordre": 500,
+  "ajout": "30/12/2026",
+  "auto": true
+ },
+ {
+  "id": "auto-20261230-2",
+  "nom": "Arcé - Avenir Femmes",
+  "plateforme": "Sites & forums",
+  "type": "accomp",
+  "lien": "https://avenirfemmes.fr/",
+  "taille": "",
+  "quoi": "Association parisienne qui accompagne vers l'emploi des femmes de plus de 45 ans et des femmes en situation précaire.",
+  "utile": "Ses accompagnantes peuvent orienter des femmes vers le métier : leur proposer une présentation simple de la formation.",
+  "note": "Trouvé par la recherche du matin : à vérifier.",
+  "statut": "a_voir",
+  "prochaine": "",
+  "ordre": 500,
+  "ajout": "30/12/2026",
+  "auto": true
  }
 ]
