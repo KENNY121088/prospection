@@ -83,7 +83,7 @@ header h1 span{white-space:nowrap;color:#5eead4}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .tabs button{flex:none;border:0;background:var(--card);border-radius:22px;padding:0 14px;min-height:44px;font-weight:600;display:flex;align-items:center;gap:7px;box-shadow:0 1px 2px rgba(11,31,58,.06)}
 .tabs button i{min-width:22px;height:22px;padding:0 5px;border-radius:50%;background:var(--n,var(--tq));color:#fff;font-style:normal;font-size:11px;font-weight:800;display:inline-grid;place-items:center;margin-right:2px}
-.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+.tabs button[aria-pressed=true]{background:var(--tq);color:#04201d;box-shadow:none}.tabs button[aria-pressed=true] small{opacity:.8}
 .tabs small{opacity:.65}
 .row2{display:flex;gap:8px;margin-top:8px}
 .row2 select,.row2 input{min-height:46px;border:0;background:var(--card);border-radius:12px;padding:0 12px;box-shadow:0 1px 2px rgba(11,31,58,.06)}
@@ -231,7 +231,7 @@ function drawHead(){
   $("tiles").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button data-ty="${k}" aria-pressed="${fType===k}" style="--ty:${v[3]}"><i>${v[2]}</i><b>${v[0]}</b><small>${rows.filter(r=>r.type===k).length}</small><em>${v[1]}</em></button>`).join("");
   const n=p=>p==="Tout"?rows.length:p==="Nouveaux"?rows.filter(r=>isNew(r)||unread(r)).length:p==="Meilleurs"?rows.filter(r=>r.fav).length:rows.filter(r=>r.plateforme===p).length;
   if(!autoTab&&rows.length){autoTab=true;if(rows.some(unread))tab="Nouveaux"}
-  $("tabs").innerHTML=["Tout","Nouveaux","Meilleurs",...PLATS].map(p=>`<button aria-pressed="${p===tab}" data-t="${esc(p)}"${p==="Nouveaux"&&n(p)&&p!==tab?' style="outline:2px solid var(--tq)"':""}><i style="--n:${p==="Meilleurs"?"#f59e0b":p==="Nouveaux"?"#0d9488":NET[p]?.[1]||"var(--tq)"}">${p==="Meilleurs"?"★":p==="Nouveaux"?"N":p==="Tout"?"":esc(NET[p]?.[0]||"")}</i>${esc(p==="Meilleurs"?"Préférés":p)}<small>${n(p)}</small></button>`).join("");
+  $("tabs").innerHTML=["Tout","Nouveaux","Meilleurs",...PLATS].map(p=>`<button aria-pressed="${p===tab}" data-t="${esc(p)}"><i style="--n:${p==="Meilleurs"?"#f59e0b":p==="Nouveaux"?"#0d9488":NET[p]?.[1]||"var(--tq)"}">${p==="Meilleurs"?"★":p==="Nouveaux"?"N":p==="Tout"?"":esc(NET[p]?.[0]||"")}</i>${esc(p==="Meilleurs"?"Préférés":p)}<small>${n(p)}</small></button>`).join("");
 }
 function visible(){
   const s=$("fStat").value,q=$("fQ").value.trim().toLowerCase();
