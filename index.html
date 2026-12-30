@@ -211,12 +211,13 @@ function drawHead(){
 function visible(){
   const s=$("fStat").value,q=$("fQ").value.trim().toLowerCase();
   return rows.filter(r=>(tab==="Tout"||(tab==="Nouveaux"?(isNew(r)||unread(r)):tab==="Meilleurs"?r.fav:r.plateforme===tab))&&(!fType||r.type===fType)&&(!s||st(r)===s)&&(!q||[r.nom,r.note,r.prochaine,Q(r),U(r)].join(" ").toLowerCase().includes(q)))
-    .sort((a,b)=>(!!due(b)-!!due(a))||(unread(b)-unread(a))||(isNew(b)-isNew(a))||(!!b.fav-!!a.fav)||PLATS.indexOf(a.plateforme)-PLATS.indexOf(b.plateforme)||(a.ordre??999)-(b.ordre??999)||String(a.nom).localeCompare(b.nom));
+    .sort((a,b)=>jour(b).localeCompare(jour(a))||PLATS.indexOf(a.plateforme)-PLATS.indexOf(b.plateforme)||(a.ordre??999)-(b.ordre??999)||String(a.nom).localeCompare(b.nom));
 }
 const arr=r=>r.ajout?"Arrivé le "+r.ajout:"Liste de départ";
 const KIT="https://forma-gard.com/kit",kit=r=>(r.type==="relais"||r.type==="cible")&&r.plateforme!=="LinkedIn";
 const cpTxt=r=>kit(r)?"Copier le lien du kit":"Copier le message";
 async function copyFor(r){if(!kit(r))return copy(msgFor(r),msgLabel(r));try{await navigator.clipboard.writeText(KIT);toastPlain("Lien du kit copié")}catch(e){toastPlain("Copie impossible : l'adresse est forma-gard.com/kit")}}
+const jour=r=>String(r.ajout||"").split("/").reverse().join("");
 const okUrl=r=>/^https:\/\//.test(r.lien||"");
 const av=r=>`<div class="av" style="--n:${NET[r.plateforme]?.[1]||"#64748b"}">${esc(NET[r.plateforme]?.[0]||"?")}</div>`;
 function drawNow(v){
