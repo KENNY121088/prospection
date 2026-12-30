@@ -213,12 +213,13 @@ function visible(){
   return rows.filter(r=>(tab==="Tout"||(tab==="Nouveaux"?(isNew(r)||unread(r)):tab==="Meilleurs"?r.fav:r.plateforme===tab))&&(!fType||r.type===fType)&&(!s||st(r)===s)&&(!q||[r.nom,r.note,r.prochaine,Q(r),U(r)].join(" ").toLowerCase().includes(q)))
     .sort((a,b)=>(!!due(b)-!!due(a))||(unread(b)-unread(a))||(isNew(b)-isNew(a))||(!!b.fav-!!a.fav)||PLATS.indexOf(a.plateforme)-PLATS.indexOf(b.plateforme)||(a.ordre??999)-(b.ordre??999)||String(a.nom).localeCompare(b.nom));
 }
+const arr=r=>r.ajout?"Arrivé le "+r.ajout:"Liste de départ";
 const okUrl=r=>/^https:\/\//.test(r.lien||"");
 const av=r=>`<div class="av" style="--n:${NET[r.plateforme]?.[1]||"#64748b"}">${esc(NET[r.plateforme]?.[0]||"?")}</div>`;
 function drawNow(v){
   const d=v.find(due),r=d||v.find(x=>st(x)==="a_voir");
   if(!r){$("now").innerHTML=rows.length?`<div class="now"><div class="av" style="--n:#16a34a">✓</div><div><small>À faire maintenant</small><h2>Tout est regardé ici</h2><p>Change d'onglet ou enlève les filtres pour voir la suite.</p></div></div>`:"";return}
-  $("now").innerHTML=`<div class="now" data-id="${esc(r.id)}">${av(r)}<div><small>${d?"À relancer aujourd'hui":"À faire maintenant"}</small><h2>${esc(r.nom)}</h2><p>${esc(r.plateforme)} · ${esc(TYPES[r.type]?.[0]||"")}${r.taille?" · "+esc(r.taille):""}${N(r)?" — "+esc(N(r)):""}</p>${infoH(r)}</div>
+  $("now").innerHTML=`<div class="now" data-id="${esc(r.id)}">${av(r)}<div><small>${d?"À relancer aujourd'hui":"À faire maintenant"}</small><h2>${esc(r.nom)}</h2><p>${esc(r.plateforme)} · ${esc(TYPES[r.type]?.[0]||"")}${r.taille?" · "+esc(r.taille):""} · ${esc(arr(r))}${N(r)?" — "+esc(N(r)):""}</p>${infoH(r)}</div>
   <div class="acts">${okUrl(r)?`<a class="btn b1" href="${esc(r.lien)}" target="_blank" rel="noopener">Ouvrir la page</a>`:""}<button class="btn b3" data-copy>Copier le message</button><button class="btn b2" data-step>C'est fait, étape suivante</button><button class="btn b3" data-skip>Pas utile</button></div></div>`;
 }
 function drawList(){
@@ -227,7 +228,7 @@ function drawList(){
   if(!v.length){$("list").innerHTML=`<div class="empty">${rows.length?(tab==="Nouveaux"?"Pas de nouveau contact aujourd'hui.":"Rien ne correspond à ces filtres."):"Aucun contact pour l'instant."}</div>`;return}
   $("list").innerHTML=v.map(r=>{const s=st(r);
     return `<article class="card${open.has(r.id)?" open":""}${unread(r)?" unread":""}" data-id="${esc(r.id)}">${av(r)}
-      <div class="bd"><h3>${esc(r.nom)}${r.fav?' <span class="best">Meilleur</span>':""}${isNew(r)?' <span class="best" style="background:var(--tq);color:#04201d">Nouveau</span>':""}</h3><p class="meta">${esc(TYPES[r.type]?.[0]||"")}<span class="sz2">${r.taille?" · "+esc(r.taille):""}</span>${N(r)?" · "+esc(N(r)):""}${due(r)?' · <span class="late">à relancer</span>':""}</p>${infoH(r)}</div>
+      <div class="bd"><h3>${esc(r.nom)}${r.fav?' <span class="best">Meilleur</span>':""}${isNew(r)?' <span class="best" style="background:var(--tq);color:#04201d">Nouveau</span>':""}</h3><p class="meta">${esc(TYPES[r.type]?.[0]||"")}<span class="sz2">${r.taille?" · "+esc(r.taille):""}</span> · ${esc(arr(r))}${N(r)?" · "+esc(N(r)):""}${due(r)?' · <span class="late">à relancer</span>':""}</p>${infoH(r)}</div>
       <div class="size">${esc(r.taille||"")}</div>
       <select class="st" data-f="statut" style="--c:${SC[s]}" aria-label="Étape">${STATS.map(x=>`<option value="${x[0]}"${x[0]===s?" selected":""}>${x[1]}</option>`).join("")}</select>
       <input class="nx" data-f="prochaine" value="${esc(r.prochaine||"")}" placeholder="Prochaine action…" aria-label="Prochaine action">
