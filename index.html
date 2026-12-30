@@ -38,10 +38,10 @@ header h1 span{white-space:nowrap;color:#5eead4}
 .bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#ffffff22;margin-top:10px;width:min(100%,420px)}
 .bar i{display:block;height:100%}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:1 1 520px;max-width:960px}@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tiles button{border:0;text-align:left;background:#ffffff14;color:#fff;border-radius:16px;padding:12px 14px;min-height:74px}
-.tiles button[aria-pressed=true]{background:var(--tq);color:#04201d}
+.tiles button{border:0;text-align:left;background:#ffffff14;color:#fff;border-radius:16px;padding:12px 14px;min-height:74px;box-shadow:inset 0 -5px 0 var(--ty)}
+.tiles button[aria-pressed=true]{background:var(--ty);color:#fff}.tiles u{text-decoration:none;margin-right:8px;font-size:.8em}
 .tiles b{display:block;font-size:clamp(24px,3vw,34px);line-height:1;font-weight:800}
-.tiles span{font-size:14px;font-weight:800;line-height:1.25;display:block;margin-top:4px}.tiles em{display:block;font-style:normal;font-weight:400;font-size:13px;opacity:.85}@media(max-width:600px){.tiles em{display:none}.tiles button{min-height:64px}}
+.tiles span{font-size:14px;font-weight:800;line-height:1.25;display:block;margin-top:4px}.tiles em{display:block;font-style:normal;font-weight:400;font-size:13px;opacity:.85}@media(max-width:600px){.tiles em{font-size:12px;line-height:1.25}.tiles button{min-height:64px}}
 #status{font-size:14px;color:#ffd7b5;margin-top:8px;min-height:1.3em}
 </style>
 <header>
@@ -61,7 +61,9 @@ header h1 span{white-space:nowrap;color:#5eead4}
 <style>
 #focus{margin-top:-44px}
 .now{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 18px;align-items:center}
-.card.unread{background:color-mix(in srgb,var(--tq) 16%,var(--card));box-shadow:inset 5px 0 0 var(--tq),0 1px 2px rgba(11,31,58,.05)}.card.unread h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--tq);margin-right:8px;vertical-align:middle}
+.card{box-shadow:inset 6px 0 0 var(--ty,#64748b),0 1px 2px rgba(11,31,58,.05)!important}.card.unread{background:color-mix(in srgb,var(--tq) 13%,var(--card))}
+.ty{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--ty);border-radius:10px;padding:1px 9px;white-space:nowrap}
+.sep{grid-column:1/-1;margin:14px 2px 0;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}.sep:first-child{margin-top:2px}.sep small{font-weight:600;color:var(--soft)}.sep::after{content:"";flex:1;height:2px;border-radius:2px;background:var(--line)}.card.unread h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--tq);margin-right:8px;vertical-align:middle}
 .newb{display:block;width:100%;border:0;background:var(--tq);color:#04201d;font-weight:800;border-radius:14px;min-height:48px;padding:8px 14px;margin-bottom:10px;box-shadow:var(--sh)}
 .now small{display:block;font-size:13px;font-weight:800;color:var(--hot);letter-spacing:.02em}
 .now h2{margin:2px 0;font-size:clamp(19px,2.2vw,26px);line-height:1.15;overflow-wrap:anywhere}
@@ -170,8 +172,9 @@ main{padding:8px 0 calc(60px + env(safe-area-inset-bottom))}
 {
 const PLATS=["TikTok","Facebook","Instagram","LinkedIn","Sites & forums"];
 const NET={TikTok:["TT","#ff2e63"],Facebook:["f","#1877f2"],Instagram:["IG","#c13584"],LinkedIn:["in","#0a66c2"],"Sites & forums":["web","#d97706"]};
-const TYPES={relais:["Relais","Ils partagent les business"],cible:["Public","Leurs abonnés cherchent du travail"],accomp:["Insertion","Conseillers qui accompagnent"],stage:["Stages","Managers de proximité, chefs de secteur"]};
-const STATS=[["a_voir","À regarder","#7c8aa0"],["suivi","Rejoint / suivi","#0ea5e9"],["regles","Règles lues","#8b5cf6"],["publie","Publié / commenté","#0d9488"],["contacte","Contacté","#ea580c"],["repondu","A répondu","#16a34a"],["inutile","Pas utile","#475569"]];
+const TYPES={relais:["Relais","Ils partagent les business","📣","#f97316"],cible:["Public","Leurs abonnés cherchent du travail","👥","#3b82f6"],accomp:["Insertion","Conseillers qui accompagnent","🤝","#22c55e"],stage:["Stages","Managers de proximité, chefs de secteur","🎓","#a855f7"]};
+const TE=t=>TYPES[t]?.[2]||"",TC=t=>TYPES[t]?.[3]||"#64748b",pill=r=>TYPES[r.type]?`<span class="ty" style="--ty:${TC(r.type)}">${TE(r.type)} ${esc(TYPES[r.type][0])}</span>`:"";
+const STATS=[["a_voir","👀 À regarder","#7c8aa0"],["suivi","➕ Rejoint / suivi","#0ea5e9"],["regles","📖 Règles lues","#8b5cf6"],["publie","💬 Publié / commenté","#0d9488"],["contacte","✉️ Contacté","#ea580c"],["repondu","✅ A répondu","#16a34a"],["inutile","🚫 Pas utile","#475569"]];
 const ORDER=STATS.slice(0,6).map(s=>s[0]),SC=Object.fromEntries(STATS.map(s=>[s[0],s[2]])),SL=Object.fromEntries(STATS.map(s=>[s[0],s[1]]));
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -203,7 +206,7 @@ function drawHead(){
   $("done").innerHTML=`<b>${done}</b> sur ${tot} déjà travaillés`;
   const dj=rows.filter(r=>r.fait===today()).length;$("day").textContent=`Aujourd'hui : ${dj} / ${GOAL}`+(dj>=GOAL?" — objectif atteint":"");$("day").classList.toggle("ok",dj>=GOAL);
   $("bar").innerHTML=STATS.slice(1).map(s=>{const c=rows.filter(r=>st(r)===s[0]).length;return c?`<i style="width:${c/(tot||1)*100}%;background:${s[2]}" title="${s[1]} : ${c}"></i>`:""}).join("");
-  $("tiles").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button data-ty="${k}" aria-pressed="${fType===k}"><b>${rows.filter(r=>r.type===k).length}</b><span>${v[0]}<em>${v[1]}</em></span></button>`).join("");
+  $("tiles").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button data-ty="${k}" aria-pressed="${fType===k}" style="--ty:${v[3]}"><b><u>${v[2]}</u>${rows.filter(r=>r.type===k).length}</b><span>${v[0]}<em>${v[1]}</em></span></button>`).join("");
   const n=p=>p==="Tout"?rows.length:p==="Nouveaux"?rows.filter(r=>isNew(r)||unread(r)).length:p==="Meilleurs"?rows.filter(r=>r.fav).length:rows.filter(r=>r.plateforme===p).length;
   if(!autoTab&&rows.length){autoTab=true;if(rows.some(unread))tab="Nouveaux"}
   $("tabs").innerHTML=["Tout","Nouveaux","Meilleurs",...PLATS].map(p=>`<button aria-pressed="${p===tab}" data-t="${esc(p)}"${p==="Nouveaux"&&n(p)&&p!==tab?' style="outline:2px solid var(--tq)"':""}><i style="--n:${p==="Meilleurs"?"#f59e0b":p==="Nouveaux"?"#0d9488":NET[p]?.[1]||"var(--tq)"}">${p==="Meilleurs"?"★":p==="Nouveaux"?"N":p==="Tout"?"":esc(NET[p]?.[0]||"")}</i>${esc(p)}<small>${n(p)}</small></button>`).join("");
@@ -218,21 +221,24 @@ const KIT="https://forma-gard.com/kit",kit=r=>(r.type==="relais"||r.type==="cibl
 const cpTxt=r=>kit(r)?"Copier le lien du kit":"Copier le message";
 async function copyFor(r){if(!kit(r))return copy(msgFor(r),msgLabel(r));try{await navigator.clipboard.writeText(KIT);toastPlain("Lien du kit copié")}catch(e){toastPlain("Copie impossible : l'adresse est forma-gard.com/kit")}}
 const jour=r=>String(r.ajout||"").split("/").reverse().join("");
+const grp=r=>{if(!r.ajout)return"📁 Liste de départ";if(r.ajout===today())return"🆕 Arrivés aujourd'hui";const[d,m,y]=r.ajout.split("/").map(Number),t=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);
+  if((n-t)/864e5===1)return"Arrivés hier";const l=t.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});return"Arrivés le "+l};
 const okUrl=r=>/^https:\/\//.test(r.lien||"");
 const av=r=>`<div class="av" style="--n:${NET[r.plateforme]?.[1]||"#64748b"}">${esc(NET[r.plateforme]?.[0]||"?")}</div>`;
 function drawNow(v){
   const d=v.find(due),r=d||v.find(x=>st(x)==="a_voir");
   if(!r){$("now").innerHTML=rows.length?`<div class="now"><div class="av" style="--n:#16a34a">✓</div><div><small>À faire maintenant</small><h2>Tout est regardé ici</h2><p>Change d'onglet ou enlève les filtres pour voir la suite.</p></div></div>`:"";return}
-  $("now").innerHTML=`<div class="now" data-id="${esc(r.id)}">${av(r)}<div><small>${d?"À relancer aujourd'hui":"À faire maintenant"}</small><h2>${esc(r.nom)}</h2><p>${esc(r.plateforme)} · ${esc(TYPES[r.type]?.[0]||"")}${r.taille?" · "+esc(r.taille):""} · ${esc(arr(r))}${N(r)?" — "+esc(N(r)):""}</p>${infoH(r)}</div>
+  $("now").innerHTML=`<div class="now" data-id="${esc(r.id)}">${av(r)}<div><small>${d?"À relancer aujourd'hui":"À faire maintenant"}</small><h2>${esc(r.nom)}</h2><p>${pill(r)} ${esc(r.plateforme)}${r.taille?" · "+esc(r.taille):""} · ${esc(arr(r))}${N(r)?" — "+esc(N(r)):""}</p>${infoH(r)}</div>
   <div class="acts">${okUrl(r)?`<a class="btn b1" href="${esc(r.lien)}" target="_blank" rel="noopener">Ouvrir la page</a>`:""}<button class="btn b3" data-copy>${cpTxt(r)}</button><button class="btn b2" data-step>C'est fait, étape suivante</button><button class="btn b3" data-skip>Pas utile</button></div></div>`;
 }
 function drawList(){
   const v=visible();drawNow(v);
   const nn=rows.filter(unread).length;if(nn)$("now").insertAdjacentHTML("afterbegin",`<button class="newb" data-new>${nn} nouveau${nn>1?"x":""} contact${nn>1?"s":""} pas encore regardé${nn>1?"s":""} — voir la liste ↓</button>`);
   if(!v.length){$("list").innerHTML=`<div class="empty">${rows.length?(tab==="Nouveaux"?"Pas de nouveau contact aujourd'hui.":"Rien ne correspond à ces filtres."):"Aucun contact pour l'instant."}</div>`;return}
-  $("list").innerHTML=v.map(r=>{const s=st(r);
-    return `<article class="card${open.has(r.id)?" open":""}${unread(r)?" unread":""}" data-id="${esc(r.id)}">${av(r)}
-      <div class="bd"><h3>${esc(r.nom)}${r.fav?' <span class="best">Meilleur</span>':""}${isNew(r)?' <span class="best" style="background:var(--tq);color:#04201d">Nouveau</span>':""}</h3><p class="meta">${esc(TYPES[r.type]?.[0]||"")}<span class="sz2">${r.taille?" · "+esc(r.taille):""}</span> · ${esc(arr(r))}${N(r)?" · "+esc(N(r)):""}${due(r)?' · <span class="late">à relancer</span>':""}</p>${infoH(r)}</div>
+  let pg=null;$("list").innerHTML=v.map(r=>{const s=st(r);
+    const g=grp(r),h=g!==pg?`<h4 class="sep">${esc(g)} <small>${v.filter(x=>grp(x)===g).length}</small></h4>`:"";pg=g;
+    return `${h}<article class="card${open.has(r.id)?" open":""}${unread(r)?" unread":""}" style="--ty:${TC(r.type)}" data-id="${esc(r.id)}">${av(r)}
+      <div class="bd"><h3>${esc(r.nom)}${r.fav?' <span class="best">Meilleur</span>':""}${isNew(r)?' <span class="best" style="background:var(--tq);color:#04201d">Nouveau</span>':""}</h3><p class="meta">${pill(r)}<span class="sz2">${r.taille?" · "+esc(r.taille):""}</span>${N(r)?" · "+esc(N(r)):""}${due(r)?' · <span class="late">à relancer</span>':""}</p>${infoH(r)}</div>
       <div class="size">${esc(r.taille||"")}</div>
       <select class="st" data-f="statut" style="--c:${SC[s]}" aria-label="Étape">${STATS.map(x=>`<option value="${x[0]}"${x[0]===s?" selected":""}>${x[1]}</option>`).join("")}</select>
       <input class="nx" data-f="prochaine" value="${esc(r.prochaine||"")}" placeholder="Prochaine action…" aria-label="Prochaine action">
