@@ -192,8 +192,8 @@ main{padding:8px 0 calc(60px + env(safe-area-inset-bottom))}
 
 <script>
 {
-const PLATS=["TikTok","Facebook","Instagram","LinkedIn","Sites & forums"];
-const NET={TikTok:["TT","#ff2e63"],Facebook:["f","#1877f2"],Instagram:["IG","#c13584"],LinkedIn:["in","#0a66c2"],"Sites & forums":["web","#d97706"]};
+const PLATS=["TikTok","Facebook","Instagram","LinkedIn","Sites & forums","E-mail"];
+const NET={TikTok:["TT","#ff2e63"],Facebook:["f","#1877f2"],Instagram:["IG","#c13584"],LinkedIn:["in","#0a66c2"],"Sites & forums":["web","#d97706"],"E-mail":["@","#0f766e"]};
 const TYPES={relais:["Relais","Ils partagent les business","📣","#c2410c"],cible:["Public","Leurs abonnés cherchent du travail","👥","#1d4ed8"],accomp:["Insertion","Conseillers qui accompagnent","🤝","#15803d"],stage:["Stages","Managers de proximité, chefs de secteur","🎓","#7e22ce"]};
 const TE=t=>TYPES[t]?.[2]||"",TC=t=>TYPES[t]?.[3]||"#64748b",pill=r=>TYPES[r.type]?`<span class="ty" style="--ty:${TC(r.type)}">${TE(r.type)} ${esc(TYPES[r.type][0])}</span>`:"";
 const STATS=[["a_voir","👀 À regarder","#7c8aa0"],["suivi","➕ Rejoint / suivi","#0ea5e9"],["regles","📖 Règles lues","#8b5cf6"],["publie","💬 Publié / commenté","#0d9488"],["contacte","✉️ Contacté","#ea580c"],["repondu","✅ A répondu","#16a34a"],["inutile","🚫 Pas utile","#475569"]];
@@ -240,8 +240,8 @@ function visible(){
 }
 const arr=r=>r.ajout?"Arrivé le "+r.ajout:"Liste de départ";
 const KIT="https://forma-gard.com/kit",kit=r=>(r.type==="relais"||r.type==="cible")&&r.plateforme!=="LinkedIn";
-const cpTxt=r=>kit(r)?"Copier le lien du kit":"Copier le message";
-async function copyFor(r){if(!kit(r))return copy(msgFor(r),msgLabel(r));try{await navigator.clipboard.writeText(KIT);toastPlain("Lien du kit copié")}catch(e){toastPlain("Copie impossible : l'adresse est forma-gard.com/kit")}}
+const cpTxt=r=>r.objet?"Copier l'objet du mail":kit(r)?"Copier le lien du kit":"Copier le message";
+async function copyFor(r){if(r.objet){try{await navigator.clipboard.writeText(r.objet);toastPlain("Objet du mail copié")}catch(e){toastPlain("Copie impossible")}return}if(!kit(r))return copy(msgFor(r),msgLabel(r));try{await navigator.clipboard.writeText(KIT);toastPlain("Lien du kit copié")}catch(e){toastPlain("Copie impossible : l'adresse est forma-gard.com/kit")}}
 const jour=r=>String(r.ajout||"").split("/").reverse().join("");
 const grp=r=>{if(!r.ajout)return"📁 Liste de départ";if(r.ajout===today())return"🆕 Arrivés aujourd'hui";const[d,m,y]=r.ajout.split("/").map(Number),t=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);
   if((n-t)/864e5===1)return"Arrivés hier";const l=t.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});return"Arrivés le "+l};
@@ -262,7 +262,7 @@ function drawList(){
       <button class="row" data-more aria-expanded="${o}"><span class="em">${ty[2]}</span><span class="tx"><b>${unread(r)?'<span class="dot"></span>':""}${r.fav?"⭐ ":""}${esc(r.nom)}</b><small><span class="net" style="--n:${NET[r.plateforme]?.[1]||"#64748b"}">${esc(NET[r.plateforme]?.[0]||"?")}</span>${esc(r.plateforme)}${r.taille?" · "+esc(r.taille):""}${due(r)?' · <span class="late">⏰ à relancer</span>':""}</small></span><span class="se" title="${esc(SL[s])}">${esc(SL[s].split(" ")[0])}</span><span class="ch">${o?"▴":"▾"}</span></button>
       ${o?`<div class="one"><div class="band"><i>${ty[2]}</i><div>${esc(ty[0])}<small>${esc(ty[1])}</small></div><span>${esc(!r.ajout?"Liste de départ":r.ajout===today()?"Arrivé aujourd'hui":"Arrivé le "+r.ajout.slice(0,5))}</span></div>
       <div class="in"><div class="w"><h3>${esc(r.nom)}</h3>${N(r)?`<p class="meta" style="margin-top:6px">${esc(N(r))}</p>`:""}</div>${infoH(r)}
-      <div class="a2 w">${okUrl(r)?`<a class="btn b1" href="${esc(r.lien)}" target="_blank" rel="noopener">Ouvrir la page</a>`:"<span></span>"}<button class="btn b3" data-cm>${cpTxt(r)}</button></div>
+      <div class="a2 w">${okUrl(r)?`<a class="btn b1" href="${esc(r.lien)}" target="_blank" rel="noopener">${r.objet?"Voir le mail prêt":"Ouvrir la page"}</a>`:"<span></span>"}<button class="btn b3" data-cm>${cpTxt(r)}</button></div>
       <div class="big3 w"><button class="ok" data-step><i>✅</i>C'est fait</button><button data-more><i>✖️</i>Fermer</button><button data-skip><i>🚫</i>Pas utile</button></div>
       <label class="lb w">Où tu en es avec ce contact<select class="st" data-f="statut" style="--c:${SC[s]}">${STATS.map(x=>`<option value="${x[0]}"${x[0]===s?" selected":""}>${x[1]}</option>`).join("")}</select></label>
       <label class="lb">Prochaine action<input class="nx" data-f="prochaine" value="${esc(r.prochaine||"")}" placeholder="Ce que tu veux faire ensuite…"></label>
