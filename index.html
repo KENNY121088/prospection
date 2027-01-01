@@ -242,7 +242,7 @@ function visible(){
 const arr=r=>r.ajout?"Arrivé le "+r.ajout:"Liste de départ";
 const KIT="https://forma-gard.com/kit",kit=r=>(r.type==="relais"||r.type==="cible")&&r.plateforme!=="LinkedIn";
 const canSend=r=>/^lot1-\d+$/.test(r.id)&&!!r.objet&&st(r)==="a_voir";
-const sendTxt=r=>`Envoie le mail n° ${Number(r.id.slice(5))} du Lot 1 à : ${r.nom}. Le mail est déjà validé, il est ici : ${r.lien} . Envoie-le depuis mon adresse noreply FORMA-GARD, pas depuis une autre. Montre-moi d'abord le destinataire et l'objet, et attends mon « oui » avant d'envoyer.`;
+const sendTxt=r=>`Envoie le mail n° ${Number(r.id.slice(5))} du Lot 1 à : ${r.nom}. Le mail est déjà validé, il est ici : ${r.lien} . Envoie-le depuis mon adresse contact de FORMA-GARD, pas depuis une autre. Montre-moi d'abord le destinataire et l'objet, et attends mon « oui » avant d'envoyer.`;
 const sendUrl=r=>"https://claude.ai/new?q="+encodeURIComponent(sendTxt(r));
 const cpTxt=r=>r.objet?"Copier l'objet du mail":kit(r)?"Copier le lien du kit":"Copier le message";
 async function copyFor(r){if(r.objet){try{await navigator.clipboard.writeText(r.objet);toastPlain("Objet du mail copié")}catch(e){toastPlain("Copie impossible")}return}if(!kit(r))return copy(msgFor(r),msgLabel(r));try{await navigator.clipboard.writeText(KIT);toastPlain("Lien du kit copié")}catch(e){toastPlain("Copie impossible : l'adresse est forma-gard.com/kit")}}
