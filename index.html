@@ -176,6 +176,7 @@ main{padding:8px 0 calc(60px + env(safe-area-inset-bottom))}
 .big3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .big3 button{border:0;border-radius:14px;min-height:64px;background:var(--field);color:var(--ink);font-weight:800;font-size:13.5px;display:grid;justify-items:center;align-content:center;gap:2px}
 .big3 i{font-style:normal;font-size:22px;line-height:1.1}.big3 .ok{background:var(--tq);color:#04201d}
+.one .envoi{background:var(--hot);color:#fff;min-height:58px;font-size:17px;border-radius:14px}
 .lb{display:grid;gap:4px;font-size:13px;font-weight:800;color:var(--soft)}
 .one .del{background:var(--field);border-radius:12px;font-size:14px;font-weight:800;padding:0 12px;min-height:48px}.one .del.sure{background:#dc2626;color:#fff}
 @media(min-width:900px){.one .in{grid-template-columns:1fr 1fr;align-items:start}.one .in>.w{grid-column:1/-1}}
@@ -240,6 +241,9 @@ function visible(){
 }
 const arr=r=>r.ajout?"Arrivé le "+r.ajout:"Liste de départ";
 const KIT="https://forma-gard.com/kit",kit=r=>(r.type==="relais"||r.type==="cible")&&r.plateforme!=="LinkedIn";
+const canSend=r=>/^lot1-\d+$/.test(r.id)&&!!r.objet&&st(r)==="a_voir";
+const sendTxt=r=>`Envoie le mail n° ${Number(r.id.slice(5))} du Lot 1 à : ${r.nom}. Le mail est déjà validé, il est ici : ${r.lien} . Envoie-le depuis mon adresse noreply FORMA-GARD, pas depuis une autre. Montre-moi d'abord le destinataire et l'objet, et attends mon « oui » avant d'envoyer.`;
+const sendUrl=r=>"https://claude.ai/new?q="+encodeURIComponent(sendTxt(r));
 const cpTxt=r=>r.objet?"Copier l'objet du mail":kit(r)?"Copier le lien du kit":"Copier le message";
 async function copyFor(r){if(r.objet){try{await navigator.clipboard.writeText(r.objet);toastPlain("Objet du mail copié")}catch(e){toastPlain("Copie impossible")}return}if(!kit(r))return copy(msgFor(r),msgLabel(r));try{await navigator.clipboard.writeText(KIT);toastPlain("Lien du kit copié")}catch(e){toastPlain("Copie impossible : l'adresse est forma-gard.com/kit")}}
 const jour=r=>String(r.ajout||"").split("/").reverse().join("");
@@ -263,7 +267,7 @@ function drawList(){
       ${o?`<div class="one"><div class="band"><i>${ty[2]}</i><div>${esc(ty[0])}<small>${esc(ty[1])}</small></div><span>${esc(!r.ajout?"Liste de départ":r.ajout===today()?"Arrivé aujourd'hui":"Arrivé le "+r.ajout.slice(0,5))}</span></div>
       <div class="in"><div class="w"><h3>${esc(r.nom)}</h3>${N(r)?`<p class="meta" style="margin-top:6px">${esc(N(r))}</p>`:""}</div>${infoH(r)}
       <div class="a2 w">${okUrl(r)?`<a class="btn b1" href="${esc(r.lien)}" target="_blank" rel="noopener">${r.objet?"Voir le mail prêt":"Ouvrir la page"}</a>`:"<span></span>"}<button class="btn b3" data-cm>${cpTxt(r)}</button></div>
-      <div class="big3 w"><button class="ok" data-step><i>✅</i>C'est fait</button><button data-more><i>✖️</i>Fermer</button><button data-skip><i>🚫</i>Pas utile</button></div>
+      ${canSend(r)?`<a class="btn envoi w" data-send href="${esc(sendUrl(r))}" target="_blank" rel="noopener">✉️ Envoyer ce mail</a>`:""}<div class="big3 w"><button class="ok" data-step><i>✅</i>C'est fait</button><button data-more><i>✖️</i>Fermer</button><button data-skip><i>🚫</i>Pas utile</button></div>
       <label class="lb w">Où tu en es avec ce contact<select class="st" data-f="statut" style="--c:${SC[s]}">${STATS.map(x=>`<option value="${x[0]}"${x[0]===s?" selected":""}>${x[1]}</option>`).join("")}</select></label>
       <label class="lb">Prochaine action<input class="nx" data-f="prochaine" value="${esc(r.prochaine||"")}" placeholder="Ce que tu veux faire ensuite…"></label>
       <label class="lb">Date de relance<input class="dt" type="date" data-f="relance" value="${esc(r.relance||"")}"></label>
@@ -303,6 +307,7 @@ $("list").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;
 const seen=id=>{const r=rows.find(x=>x.id===id);if(r&&unread(r)&&store)setTimeout(()=>{store.update(id,{vu:true}).catch(()=>{})},60)};
 $("list").addEventListener("click",async e=>{const c=e.target.closest(".ct");if(!c)return;const id0=c.dataset.id;
   if(!e.target.closest("select,input,[data-del],[data-fav]"))seen(id0);
+  if(e.target.closest("[data-send]")){const r=rows.find(x=>x.id===id0);if(r)navigator.clipboard?.writeText(sendTxt(r)).then(()=>toastPlain("Demande copiée : si Claude s'ouvre vide, colle-la")).catch(()=>{});return}
   if(e.target.closest("[data-cm]")){const r=rows.find(x=>x.id===id0);if(r)copyFor(r);return}
   if(e.target.closest("[data-more]")){const w=open.has(id0);open.clear();if(!w)open.add(id0);drawList();return}
   if(e.target.closest("[data-step]")){const r=rows.find(x=>x.id===id0);open.clear();if(r)save(id0,{statut:ORDER[Math.min(ORDER.indexOf(st(r))+1,ORDER.length-1)],vu:true});drawList();return}
